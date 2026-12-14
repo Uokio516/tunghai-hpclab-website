@@ -17,6 +17,13 @@ export interface Project {
 // from the screenshot and is labeled accordingly in the interface.
 export const projects: Project[] = [
   {
+    id: "library-3d-aruba", titleZh: "3D 圖書館展示系統與 Aruba AP 監控", titleEn: "3D Library Showcase with Aruba AP Monitoring",
+    categories: ["3D 視覺化", "室內定位", "網路設備監控"],
+    descriptionZh: "以東海大學圖書館的 3D 建築模型為底，把 Aruba 無線基地台依樓層放回實際位置，可切換建築外觀與 1F–4F 內部、搜尋 AP、檢視設備狀態與人流負載，並提供座標校正模式。即時定位圖層仍在開發中，畫面為開發階段截圖。",
+    descriptionEn: "Places Aruba wireless access points at their real positions on a 3D model of the Tunghai University Library, with exterior and 1F–4F interior views, AP search, device status, crowd load and a coordinate calibration mode. The live positioning layer is still in development; the image is a development-stage capture.",
+    image: "/images/projects/library-3d-aruba.webp", imageAltZh: "3D 圖書館展示系統的建築外觀與樓層、AP 圖層控制面板", imageAltEn: "3D library showcase with the building model, floor list and AP layer controls", imageKind: "original", group: "research", featured: false,
+  },
+  {
     id: "tennis-analysis", titleZh: "網球比賽分析助手", titleEn: "Tennis Match Analysis Assistant",
     categories: ["電腦視覺", "運動分析", "影片處理"],
     descriptionZh: "從比賽影片整理回合、球員站位、擊球速度與落點，將球場軌跡和統計結果放在同一個分析畫面。",

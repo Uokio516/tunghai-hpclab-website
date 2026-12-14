@@ -1,21 +1,21 @@
 {
-  "updatedAt": "2026-10-02",
+  "updatedAt": "2026-12-15",
   "source": "collector",
   "summary": {
-    "physicalNodes": 12,
-    "cpuThreads": 372,
-    "memoryGB": 1232,
+    "physicalNodes": 13,
+    "cpuThreads": 436,
+    "memoryGB": 1502,
     "gpus": 7,
-    "gpusPending": 1,
+    "gpusPending": 0,
     "cephTiB": 7.0,
-    "vmsTotal": 23,
+    "vmsTotal": 22,
     "vmsRunning": 16,
     "platforms": 4,
     "notes": {
-      "physicalNodes": "3 CubeCOS · 7 Proxmox · PBS · 借用",
+      "physicalNodes": "3 CubeCOS · 7 Proxmox · PBS · 圖書館 A100 · 借用",
       "cpuThreads": "機房實體節點合計",
-      "memoryGB": "TB · ≈ 1,232 GB",
-      "gpus": "gpu-cluster 可排程 · 實體卡 5 張 · A100 待加入",
+      "memoryGB": "TB · ≈ 1,502 GB",
+      "gpus": "gpu-cluster 可排程 · 含 A100 40GB",
       "cephTiB": "TiB · +PBS 5.7 TB",
       "vms": "運行 / 總數",
       "platforms": "OpenStack · PVE · PBS · RKE2"
@@ -27,7 +27,7 @@
       "name": "GPU 運算叢集",
       "subtitle": "gpu-cluster",
       "accent": "#76b900",
-      "stack": "RKE2 v1.26.15+rke2r1 · NVIDIA device plugin · 5 直通 VM + 2 裸機節點",
+      "stack": "RKE2 v1.26.15+rke2r1 · NVIDIA device plugin · 4 直通 VM + 3 裸機節點",
       "status": "7/7 Ready",
       "statusLevel": "good",
       "quick": [
@@ -40,19 +40,28 @@
           "l": "可排程 GPU"
         },
         {
-          "v": "92",
+          "v": "148",
           "l": "CPU 執行緒"
         },
         {
-          "v": "313 GiB",
+          "v": "533 GiB",
           "l": "記憶體"
         },
         {
-          "v": "2",
+          "v": "3",
           "l": "裸機節點"
         }
       ],
       "nodes": [
+        {
+          "name": "lib-a100-cc1",
+          "role": "worker · 裸機節點 · 圖書館機房（WireGuard 接入）",
+          "status": "up",
+          "cpu": "64T",
+          "ram": "251.5 GiB",
+          "gpu": "A100 40GB",
+          "gpuLevel": "active"
+        },
         {
           "name": "gpu-3060",
           "role": "worker · 裸機節點",
@@ -106,15 +115,6 @@
           "ram": "31.3 GiB",
           "gpu": "RTX 2060",
           "gpuLevel": "active"
-        },
-        {
-          "name": "gpu-pve4",
-          "role": "worker · pve4 直通 · taint dedicated",
-          "status": "up",
-          "cpu": "8T",
-          "ram": "31.3 GiB",
-          "gpu": "RTX 2080 Ti",
-          "gpuLevel": "active"
         }
       ],
       "meters": [
@@ -135,6 +135,74 @@
         "排程 · Kubernetes nvidia.com/gpu resource",
         "執行階段 · NVIDIA Container Toolkit",
         "待辦 · DCGM exporter 尚未部署，GPU 使用率無法即時回報"
+      ]
+    },
+    {
+      "id": "site-cluster",
+      "name": "官網叢集",
+      "subtitle": "RKE2",
+      "accent": "#2563eb",
+      "stack": "RKE2 v1.26.15+rke2r1 · ingress-nginx · MetalLB · cert-manager · 3 台 CubeCOS VM",
+      "status": "3/3 Ready",
+      "statusLevel": "good",
+      "quick": [
+        {
+          "v": "3",
+          "l": "節點"
+        },
+        {
+          "v": "32",
+          "l": "CPU 執行緒"
+        },
+        {
+          "v": "43 GiB",
+          "l": "記憶體"
+        },
+        {
+          "v": "3",
+          "l": "應用分組"
+        },
+        {
+          "v": "每天",
+          "l": "資料庫備份"
+        }
+      ],
+      "nodes": [
+        {
+          "name": "site-master1",
+          "role": "control-plane · cc3",
+          "status": "up",
+          "cpu": "16T",
+          "ram": "15.6 GiB"
+        },
+        {
+          "name": "site-worker1",
+          "role": "worker · cc2",
+          "status": "up",
+          "cpu": "12T",
+          "ram": "11.7 GiB"
+        },
+        {
+          "name": "site-worker2",
+          "role": "worker · cc2",
+          "status": "up",
+          "cpu": "4T",
+          "ram": "15.6 GiB"
+        }
+      ],
+      "meters": [
+        {
+          "label": "節點 Ready",
+          "value": "3 / 3",
+          "pct": 100,
+          "level": "good"
+        }
+      ],
+      "services": [
+        "HPC Lab 官網 · 網站、GPU 監控歷史、成員資料、兩個小工具",
+        "Kini 機器人 · Discord 語音助理",
+        "心臟科 LLM · hpcecho.thu.edu.tw，推論走 5070 Ti-1",
+        "備份 · 每天 11:30 備份全部 SQLite，並複製到 Proxmox 監控主機"
       ]
     },
     {
@@ -167,7 +235,7 @@
           "l": "Ceph OSD"
         },
         {
-          "v": "6 / 8",
+          "v": "7 / 8",
           "l": "VM 運行中"
         }
       ],
@@ -202,9 +270,9 @@
       ],
       "meters": [
         {
-          "label": "Ceph 儲存池使用率",
-          "value": "486 GiB / 7.0 TiB",
-          "pct": 6.8,
+          "label": "Ceph 原始容量使用率",
+          "value": "955 GiB / 7.0 TiB",
+          "pct": 13.3,
           "level": "accent"
         },
         {
@@ -243,20 +311,26 @@
           "state": "running"
         },
         {
+          "name": "gpu-cc3",
+          "use": "GPU K8s 工作節點 (RTX 3060 直通)",
+          "node": "cc3",
+          "state": "running"
+        },
+        {
           "name": "site-master1",
-          "use": "Rancher K8s 控制平面",
+          "use": "官網叢集控制平面",
           "node": "cc3",
           "state": "running"
         },
         {
           "name": "site-worker1",
-          "use": "K8s 工作節點",
+          "use": "官網叢集工作節點",
           "node": "cc2",
           "state": "running"
         },
         {
           "name": "site-worker2",
-          "use": "K8s 工作節點",
+          "use": "官網叢集工作節點",
           "node": "cc2",
           "state": "running"
         },
@@ -267,7 +341,7 @@
           "state": "running"
         },
         {
-          "name": "test-vm-1 / test-vm-2",
+          "name": "test-vm-1",
           "use": "測試用機",
           "node": "cc1",
           "state": "stopped"
@@ -296,11 +370,11 @@
           "l": "記憶體"
         },
         {
-          "v": "7 / 17",
+          "v": "9 / 14",
           "l": "VM 運行中"
         },
         {
-          "v": "5.7 TB",
+          "v": "5.9 TB",
           "l": "PBS 備份池"
         }
       ],
@@ -359,8 +433,8 @@
       "meters": [
         {
           "label": "PBS 備份池使用率",
-          "value": "9.3 %",
-          "pct": 9.3,
+          "value": "14.3 %",
+          "pct": 14.3,
           "level": "accent"
         },
         {
@@ -373,62 +447,50 @@
       "vms": [
         {
           "name": "skyeye-skyeyes",
-          "use": "AI 影像分析服務",
+          "use": "天眼校園攝影機直播（SRS 串流）",
           "node": "pve1",
           "state": "running"
         },
         {
-          "name": "k8s-master1",
-          "use": "自建 Kubernetes 控制平面",
-          "node": "pve4",
-          "state": "running"
-        },
-        {
-          "name": "k8s-master2 / master3",
-          "use": "自建 Kubernetes 控制平面",
-          "node": "pve5-6",
-          "state": "stopped"
-        },
-        {
-          "name": "k8s-worker1",
-          "use": "Kubernetes 工作節點",
-          "node": "pve7",
-          "state": "stopped"
-        },
-        {
           "name": "admin-server",
-          "use": "Grafana · MQTT · MySQL (IoT 監控棧)",
+          "use": "WireGuard VPN · Grafana · MQTT · MySQL · RustDesk",
           "node": "pve4",
           "state": "running"
         },
         {
           "name": "monitor-server",
-          "use": "Prometheus 監控主機 (GPU 機房監控)",
+          "use": "Prometheus 監控主機 · 官網備份異地副本",
           "node": "pve4",
           "state": "running"
         },
         {
-          "name": "member-desktop-1",
-          "use": "成員桌面",
-          "node": "pve2",
+          "name": "game-server",
+          "use": "遊戲伺服器 (Minecraft / DST)",
+          "node": "pve6",
           "state": "running"
         },
         {
-          "name": "member-desktop-2",
-          "use": "成員桌面",
-          "node": "pve2",
-          "state": "running"
-        },
-        {
-          "name": "member-vm-3",
-          "use": "成員伺服器",
+          "name": "gpu-pve3",
+          "use": "GPU K8s 工作節點 (RTX 2060 直通)",
           "node": "pve3",
           "state": "running"
         },
         {
+          "name": "gpu-pve4",
+          "use": "GPU 節點 (RTX 2080 Ti 直通，目前未加入叢集)",
+          "node": "pve4",
+          "state": "running"
+        },
+        {
           "name": "kebbi",
-          "use": "機器人/實驗用途",
+          "use": "凱比機器人資料庫 · 對話紀錄網站",
           "node": "pve5",
+          "state": "running"
+        },
+        {
+          "name": "member-desktop-1 / member-desktop-2",
+          "use": "成員桌面 ×2",
+          "node": "pve2",
           "state": "running"
         },
         {
@@ -444,9 +506,9 @@
           "state": "stopped"
         },
         {
-          "name": "member-vm-4",
-          "use": "舊機器 (學長使用,已停用待清除)",
-          "node": "pve3",
+          "name": "skyeye-skyeyes（舊）",
+          "use": "舊版天眼，已停用",
+          "node": "pve1",
           "state": "stopped"
         }
       ]
@@ -454,7 +516,7 @@
     {
       "id": "pbs",
       "name": "Proxmox 備份伺服器",
-      "subtitle": "backup-host · PBS",
+      "subtitle": "PBS",
       "accent": "#8b5cf6",
       "stack": "Proxmox Backup Server 4.0.11 · Debian 13 (trixie) · ext4 datastore · 每日 GC",
       "status": "服務正常",
@@ -473,11 +535,11 @@
           "l": "記憶體"
         },
         {
-          "v": "7",
+          "v": "11",
           "l": "備份來源 VM"
         },
         {
-          "v": "8",
+          "v": "16",
           "l": "備份快照"
         }
       ],
@@ -493,15 +555,16 @@
       "meters": [
         {
           "label": "Datastore 使用率 · Buckup_1",
-          "value": "514 GB / 5.4 TB",
-          "pct": 10,
+          "value": "848 GB / 5.9 TB",
+          "pct": 14.3,
           "level": "accent"
         }
       ],
       "services": [
-        "備份來源 · Proxmox VM 100 / 101 / 102 / 103 / 105 / 106 / 110",
-        "排程 · 每日垃圾回收 (GC daily)",
-        "儲存 · /datastore · ext4 · 5.4 TB 可用 4.7 TB"
+        "排程 · 每天 03:00 備份 Proxmox VM 108 / 111 / 113 / 117",
+        "保留 · 最近 7 天、4 週、3 個月",
+        "其他 · 停用中的 VM 保留舊的手動備份",
+        "儲存 · /datastore · ext4 · 5.9 TB 可用 4.8 TB"
       ]
     }
   ]
