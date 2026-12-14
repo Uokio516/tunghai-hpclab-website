@@ -1,0 +1,228 @@
+{
+  "targets": [
+    {
+      "machineId": "inv-09",
+      "capacityHostId": "inv-09",
+      "kind": "node",
+      "url": "http://192.0.2.2:9100/metrics"
+    },
+    {
+      "machineId": "inv-09",
+      "capacityHostId": "inv-09",
+      "kind": "nvidia",
+      "url": "http://192.0.2.2:9835/metrics"
+    },
+    {
+      "machineId": "inv-10",
+      "capacityHostId": "inv-10",
+      "kind": "node",
+      "url": "http://192.0.2.3:9100/metrics"
+    },
+    {
+      "machineId": "inv-10",
+      "capacityHostId": "inv-10",
+      "kind": "nvidia",
+      "url": "http://192.0.2.3:9835/metrics"
+    },
+    {
+      "machineId": "inv-12",
+      "capacityHostId": "inv-12",
+      "kind": "node",
+      "url": "http://192.0.2.4:9100/metrics"
+    },
+    {
+      "machineId": "inv-12",
+      "capacityHostId": "inv-12",
+      "kind": "nvidia",
+      "url": "http://192.0.2.4:9835/metrics"
+    },
+    {
+      "machineId": "inv-13",
+      "capacityHostId": "inv-13",
+      "kind": "node",
+      "url": "http://192.0.2.5:9100/metrics"
+    },
+    {
+      "machineId": "inv-13",
+      "capacityHostId": "inv-13",
+      "kind": "nvidia",
+      "url": "http://192.0.2.5:9835/metrics"
+    },
+    {
+      "machineId": "inv-25",
+      "capacityHostId": "inv-25",
+      "kind": "node",
+      "url": "http://172.23.2.149:9100/metrics",
+      "transport": "push"
+    },
+    {
+      "machineId": "inv-25",
+      "capacityHostId": "inv-25",
+      "kind": "nvidia",
+      "url": "http://172.23.2.149:9835/metrics",
+      "transport": "push"
+    },
+    {
+      "machineId": "inv-27",
+      "capacityHostId": "inv-27",
+      "kind": "node",
+      "url": "http://192.0.2.6:9100/metrics"
+    },
+    {
+      "machineId": "inv-27",
+      "capacityHostId": "inv-27",
+      "kind": "nvidia",
+      "url": "http://192.0.2.6:9835/metrics"
+    },
+    {
+      "machineId": "inv-40",
+      "capacityHostId": "inv-40",
+      "kind": "node",
+      "url": "http://192.0.2.7:9100/metrics"
+    },
+    {
+      "machineId": "inv-41",
+      "capacityHostId": "inv-41",
+      "kind": "node",
+      "url": "http://192.0.2.8:9100/metrics"
+    },
+    {
+      "machineId": "inv-42",
+      "capacityHostId": "inv-42",
+      "kind": "node",
+      "url": "http://192.0.2.9:9100/metrics"
+    },
+    {
+      "machineId": "inv-42",
+      "capacityHostId": "inv-42",
+      "kind": "nvidia",
+      "url": "http://192.0.2.10:9835/metrics"
+    },
+    {
+      "machineId": "inv-43",
+      "capacityHostId": "inv-43",
+      "kind": "node",
+      "url": "http://192.0.2.11:9100/metrics"
+    },
+    {
+      "machineId": "inv-44",
+      "capacityHostId": "inv-44",
+      "kind": "node",
+      "url": "http://192.0.2.12:9100/metrics"
+    },
+    {
+      "machineId": "inv-45",
+      "capacityHostId": "inv-45",
+      "kind": "node",
+      "url": "http://192.0.2.13:9100/metrics"
+    },
+    {
+      "machineId": "inv-46",
+      "capacityHostId": "inv-46",
+      "kind": "node",
+      "url": "http://192.0.2.14:9100/metrics"
+    },
+    {
+      "machineId": "inv-49",
+      "capacityHostId": "inv-49",
+      "kind": "node",
+      "url": "http://192.0.2.15:9100/metrics"
+    },
+    {
+      "machineId": "inv-50",
+      "capacityHostId": "inv-50",
+      "kind": "node",
+      "url": "http://192.0.2.16:9100/metrics"
+    },
+    {
+      "machineId": "inv-51",
+      "capacityHostId": "inv-51",
+      "kind": "node",
+      "url": "http://192.0.2.17:9100/metrics"
+    },
+    {
+      "machineId": "inv-52",
+      "capacityHostId": "inv-37",
+      "kind": "node",
+      "url": "http://192.0.2.18:9100/metrics"
+    },
+    {
+      "machineId": "inv-52",
+      "capacityHostId": "inv-37",
+      "kind": "nvidia",
+      "url": "http://192.0.2.18:9835/metrics"
+    },
+    {
+      "machineId": "inv-53",
+      "capacityHostId": "inv-38",
+      "kind": "node",
+      "url": "http://192.0.2.19:9100/metrics"
+    },
+    {
+      "machineId": "inv-53",
+      "capacityHostId": "inv-38",
+      "kind": "nvidia",
+      "url": "http://192.0.2.19:9835/metrics"
+    },
+    {
+      "machineId": "inv-54",
+      "capacityHostId": "inv-39",
+      "kind": "node",
+      "url": "http://192.0.2.20:9100/metrics"
+    },
+    {
+      "machineId": "inv-54",
+      "capacityHostId": "inv-39",
+      "kind": "nvidia",
+      "url": "http://192.0.2.20:9835/metrics"
+    },
+    {
+      "machineId": "inv-55",
+      "capacityHostId": "inv-55",
+      "kind": "node",
+      "url": "http://192.0.2.21:9100/metrics"
+    },
+    {
+      "machineId": "inv-56",
+      "capacityHostId": "inv-56",
+      "kind": "node",
+      "url": "http://192.0.2.22:9100/metrics"
+    },
+    {
+      "machineId": "inv-58",
+      "capacityHostId": "inv-58",
+      "kind": "node",
+      "url": "http://192.0.2.23:9100/metrics"
+    },
+    {
+      "machineId": "inv-58",
+      "capacityHostId": "inv-58",
+      "kind": "nvidia",
+      "url": "http://192.0.2.23:9835/metrics"
+    },
+    {
+      "machineId": "inv-72",
+      "capacityHostId": "inv-72",
+      "kind": "node",
+      "url": "http://192.0.2.20:9300/metrics"
+    },
+    {
+      "machineId": "inv-72",
+      "capacityHostId": "inv-72",
+      "kind": "nvidia",
+      "url": "http://192.0.2.20:9301/metrics"
+    },
+    {
+      "machineId": "inv-04",
+      "capacityHostId": "inv-04",
+      "kind": "node",
+      "url": "http://192.0.2.24:9100/metrics"
+    },
+    {
+      "machineId": "inv-04",
+      "capacityHostId": "inv-04",
+      "kind": "nvidia",
+      "url": "http://192.0.2.24:9835/metrics"
+    }
+  ]
+}
