@@ -8,8 +8,8 @@
     "gpus": 7,
     "gpusPending": 0,
     "cephTiB": 7.0,
-    "vmsTotal": 22,
-    "vmsRunning": 16,
+    "vmsTotal": 21,
+    "vmsRunning": 15,
     "platforms": 4,
     "notes": {
       "physicalNodes": "3 CubeCOS · 7 Proxmox · PBS · 圖書館 A100 · 借用",
@@ -370,7 +370,7 @@
           "l": "記憶體"
         },
         {
-          "v": "9 / 14",
+          "v": "8 / 13",
           "l": "VM 運行中"
         },
         {
@@ -461,12 +461,6 @@
           "name": "monitor-server",
           "use": "Prometheus 監控主機 · 官網備份異地副本",
           "node": "pve4",
-          "state": "running"
-        },
-        {
-          "name": "game-server",
-          "use": "遊戲伺服器 (Minecraft / DST)",
-          "node": "pve6",
           "state": "running"
         },
         {
