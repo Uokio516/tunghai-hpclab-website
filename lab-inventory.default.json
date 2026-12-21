@@ -1,0 +1,2194 @@
+{
+  "updatedAt": "2026-12-14",
+  "probedAt": "2026-12-13T19:11:34+00:00",
+  "source": "inventory",
+  "totals": {
+    "machines": 31,
+    "gpus": 24,
+    "vramGB": 445,
+    "cpuThreads": 936,
+    "ramGB": 3888,
+    "hidden": 34,
+    "edgeDevices": 0
+  },
+  "gpuModels": [
+    {
+      "model": "NVIDIA A100 40GB",
+      "count": 1,
+      "vramGB": 40,
+      "class": "datacenter"
+    },
+    {
+      "model": "RTX 5090",
+      "count": 5,
+      "vramGB": 32,
+      "class": "consumer"
+    },
+    {
+      "model": "RTX 4090",
+      "count": 1,
+      "vramGB": 24,
+      "class": "consumer"
+    },
+    {
+      "model": "RTX 4060 Ti",
+      "count": 2,
+      "vramGB": 16,
+      "class": "consumer"
+    },
+    {
+      "model": "RTX 4070 Ti SUPER",
+      "count": 1,
+      "vramGB": 16,
+      "class": "consumer"
+    },
+    {
+      "model": "RTX 4090 Laptop",
+      "count": 1,
+      "vramGB": 16,
+      "class": "laptop"
+    },
+    {
+      "model": "RTX 5070 Ti",
+      "count": 1,
+      "vramGB": 16,
+      "class": "consumer"
+    },
+    {
+      "model": "RTX 5080",
+      "count": 2,
+      "vramGB": 16,
+      "class": "consumer"
+    },
+    {
+      "model": "RTX 3060",
+      "count": 4,
+      "vramGB": 12,
+      "class": "consumer"
+    },
+    {
+      "model": "RTX 4080 Laptop",
+      "count": 1,
+      "vramGB": 12,
+      "class": "laptop"
+    },
+    {
+      "model": "RTX 2080 Ti",
+      "count": 3,
+      "vramGB": 11,
+      "class": "consumer"
+    },
+    {
+      "model": "RTX 3080",
+      "count": 1,
+      "vramGB": 10,
+      "class": "consumer"
+    },
+    {
+      "model": "RTX 2060",
+      "count": 1,
+      "vramGB": 6,
+      "class": "consumer"
+    }
+  ],
+  "machines": [
+    {
+      "id": "inv-01",
+      "ip": "192.0.2.26",
+      "label": "inv-01",
+      "owner": "",
+      "type": "Tower PC",
+      "os": "Ubuntu 24",
+      "location": "LIB Server Room",
+      "group": "lib",
+      "groupName": "圖書館機房",
+      "cpu": "Ultra 9 285K",
+      "cpuThreads": 24,
+      "ramGB": 256,
+      "gpus": [
+        {
+          "model": "RTX 5090",
+          "vramGB": 32,
+          "class": "consumer",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": true,
+      "ports": [
+        22,
+        9100,
+        9835
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": true,
+      "edge": false
+    },
+    {
+      "id": "inv-02",
+      "ip": "192.0.2.27",
+      "label": "inv-02",
+      "owner": "",
+      "type": "Tower PC",
+      "os": "Ubuntu 24",
+      "location": "LIB Server Room",
+      "group": "lib",
+      "groupName": "圖書館機房",
+      "cpu": "Ultra 9 285K",
+      "cpuThreads": 24,
+      "ramGB": 192,
+      "gpus": [
+        {
+          "model": "RTX 5080",
+          "vramGB": 16,
+          "class": "consumer",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": true,
+      "ports": [
+        30678
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": true,
+      "edge": false
+    },
+    {
+      "id": "inv-03",
+      "ip": "192.0.2.28",
+      "label": "inv-03",
+      "owner": "",
+      "type": "Tower PC",
+      "os": "Ubuntu 22",
+      "location": "LIB Server Room",
+      "group": "lib",
+      "groupName": "圖書館機房",
+      "cpu": "AMD 7960X",
+      "cpuThreads": 48,
+      "ramGB": 256,
+      "gpus": [
+        {
+          "model": "RTX 4090",
+          "vramGB": 24,
+          "class": "consumer",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": true,
+      "ports": [
+        30678,
+        80,
+        443
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": true,
+      "edge": false
+    },
+    {
+      "id": "inv-04",
+      "ip": "192.0.2.25",
+      "label": "inv-04",
+      "owner": "",
+      "type": "Rack 1U",
+      "os": "Ubuntu 24.04",
+      "location": "LIB Server Room",
+      "group": "lib",
+      "groupName": "圖書館機房",
+      "cpu": "EPYC 7302",
+      "cpuThreads": 32,
+      "ramGB": 256,
+      "gpus": [
+        {
+          "model": "NVIDIA A100 40GB",
+          "vramGB": 40,
+          "class": "datacenter",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": true,
+      "ports": [
+        22,
+        80,
+        443,
+        9100,
+        9835
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": true,
+      "edge": false
+    },
+    {
+      "id": "inv-05",
+      "ip": "192.0.2.29",
+      "label": "inv-05",
+      "owner": "",
+      "type": "Tower PC",
+      "os": "Ubuntu 24",
+      "location": "LIB Server Room",
+      "group": "lib",
+      "groupName": "圖書館機房",
+      "cpu": "Ultra 9 285K",
+      "cpuThreads": 24,
+      "ramGB": 192,
+      "gpus": [
+        {
+          "model": "RTX 4070 Ti SUPER",
+          "vramGB": 16,
+          "class": "consumer",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": true,
+      "ports": [
+        30678
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": true,
+      "edge": false
+    },
+    {
+      "id": "inv-06",
+      "ip": "192.0.2.30",
+      "label": "inv-06",
+      "owner": "",
+      "type": "Tower PC",
+      "os": "Ubuntu 24",
+      "location": "LIB Server Room",
+      "group": "lib",
+      "groupName": "圖書館機房",
+      "cpu": "Ultra 9 285K",
+      "cpuThreads": 24,
+      "ramGB": 64,
+      "gpus": [
+        {
+          "model": "RTX 5070 Ti",
+          "vramGB": 16,
+          "class": "consumer",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": true,
+      "ports": [
+        22,
+        80,
+        443
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": true,
+      "edge": false
+    },
+    {
+      "id": "inv-07",
+      "ip": "192.0.2.31",
+      "label": "inv-07",
+      "owner": "",
+      "type": "Tower PC",
+      "os": "Ubuntu 24",
+      "location": "LIB Corridor",
+      "group": "lib",
+      "groupName": "圖書館機房",
+      "cpu": "Ultra 9 285K",
+      "cpuThreads": 24,
+      "ramGB": 128,
+      "gpus": [
+        {
+          "model": "RTX 5090",
+          "vramGB": 32,
+          "class": "consumer",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": true,
+      "ports": [
+        22,
+        80
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": true,
+      "edge": false
+    },
+    {
+      "id": "inv-08",
+      "ip": "192.0.2.32",
+      "label": "inv-08",
+      "owner": "",
+      "type": "Tower PC",
+      "os": "Ubuntu 24",
+      "location": "LIB Server Room",
+      "group": "lib",
+      "groupName": "圖書館機房",
+      "cpu": "AMD 9950X",
+      "cpuThreads": 32,
+      "ramGB": 192,
+      "gpus": [
+        {
+          "model": "RTX 5090",
+          "vramGB": 32,
+          "class": "consumer",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": true,
+      "ports": [
+        30678,
+        80
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": true,
+      "edge": false
+    },
+    {
+      "id": "inv-09",
+      "ip": "192.0.2.2",
+      "label": "inv-09",
+      "owner": "",
+      "type": "Tower PC",
+      "os": "Ubuntu 24",
+      "location": "ST312",
+      "group": "st312",
+      "groupName": "ST312 研究室",
+      "cpu": "AMD 9950X3D",
+      "cpuThreads": 32,
+      "ramGB": 128,
+      "gpus": [
+        {
+          "model": "RTX 5080",
+          "vramGB": 16,
+          "class": "consumer",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": true,
+      "ports": [
+        22,
+        9100,
+        9835
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": true,
+      "edge": false
+    },
+    {
+      "id": "inv-10",
+      "ip": "192.0.2.3",
+      "label": "inv-10",
+      "owner": "",
+      "type": "Tower PC",
+      "os": "Ubuntu 24",
+      "location": "ST429",
+      "group": "st429",
+      "groupName": "ST429 研究室",
+      "cpu": "AMD 9950X3D",
+      "cpuThreads": 32,
+      "ramGB": 128,
+      "gpus": [
+        {
+          "model": "RTX 5090",
+          "vramGB": 32,
+          "class": "consumer",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": true,
+      "ports": [
+        30678,
+        80,
+        443,
+        9100,
+        9835
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": true,
+      "edge": false
+    },
+    {
+      "id": "inv-11",
+      "ip": "192.0.2.33",
+      "label": "inv-11",
+      "owner": "",
+      "type": "Tower PC",
+      "os": "Ubuntu 22",
+      "location": "LIB Server Room",
+      "group": "lib",
+      "groupName": "圖書館機房",
+      "cpu": "i9-13900K",
+      "cpuThreads": 32,
+      "ramGB": 128,
+      "gpus": [
+        {
+          "model": "RTX 4060 Ti",
+          "vramGB": 16,
+          "class": "consumer",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": true,
+      "ports": [
+        30678,
+        80
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": true,
+      "edge": false
+    },
+    {
+      "id": "inv-12",
+      "ip": "192.0.2.4",
+      "label": "inv-12",
+      "owner": "",
+      "type": "Tower PC",
+      "os": "Ubuntu 24",
+      "location": "ST429",
+      "group": "st429",
+      "groupName": "ST429 研究室",
+      "cpu": "AMD 7950X",
+      "cpuThreads": 32,
+      "ramGB": 128,
+      "gpus": [
+        {
+          "model": "RTX 4060 Ti",
+          "vramGB": 16,
+          "class": "consumer",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": true,
+      "ports": [
+        30678,
+        9100,
+        9835
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": true,
+      "edge": false
+    },
+    {
+      "id": "inv-13",
+      "ip": "192.0.2.5",
+      "label": "inv-13",
+      "owner": "",
+      "type": "Tower PC",
+      "os": "Ubuntu 24",
+      "location": "ST312",
+      "group": "st312",
+      "groupName": "ST312 研究室",
+      "cpu": "i9-12900KF",
+      "cpuThreads": 24,
+      "ramGB": 128,
+      "gpus": [
+        {
+          "model": "RTX 3080",
+          "vramGB": 10,
+          "class": "consumer",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": true,
+      "ports": [
+        30678,
+        9100,
+        9835
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": true,
+      "edge": false
+    },
+    {
+      "id": "inv-14",
+      "ip": "192.0.2.34",
+      "label": "inv-14",
+      "owner": "",
+      "type": "Tower PC",
+      "os": "Ubuntu 22",
+      "location": "LIB Server Room",
+      "group": "lib",
+      "groupName": "圖書館機房",
+      "cpu": "i9-13900K",
+      "cpuThreads": 32,
+      "ramGB": 128,
+      "gpus": [
+        {
+          "model": "RTX 3060",
+          "vramGB": 12,
+          "class": "consumer",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": true,
+      "ports": [
+        30678
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": true,
+      "edge": false
+    },
+    {
+      "id": "inv-15",
+      "ip": "192.0.2.35",
+      "label": "inv-15",
+      "owner": "",
+      "type": "Edge",
+      "os": "Ubuntu 24",
+      "location": "Office",
+      "group": "office",
+      "groupName": "辦公室",
+      "cpu": "Arm Neoverse-V3AE 14C",
+      "cpuThreads": 14,
+      "ramGB": 128,
+      "gpus": [
+        {
+          "model": "Jetson AGX Thor",
+          "vramGB": 128,
+          "class": "edge",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": false,
+      "ports": [],
+      "include": false,
+      "excludeReason": "relocated",
+      "countsForCapacity": false,
+      "edge": true
+    },
+    {
+      "id": "inv-16",
+      "ip": "192.0.2.36",
+      "label": "inv-16",
+      "owner": "",
+      "type": "Tower PC",
+      "os": "N/A",
+      "location": "ST312",
+      "group": "st312",
+      "groupName": "ST312 研究室",
+      "cpu": "AMD 3700X",
+      "cpuThreads": 16,
+      "ramGB": 64,
+      "gpus": [
+        {
+          "model": "RTX 4060 Ti",
+          "vramGB": 16,
+          "class": "consumer",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": false,
+      "ports": [],
+      "include": false,
+      "excludeReason": "relocated",
+      "countsForCapacity": false,
+      "edge": false
+    },
+    {
+      "id": "inv-17",
+      "ip": "192.0.2.37",
+      "label": "inv-17",
+      "owner": "",
+      "type": "Tower PC",
+      "os": "N/A",
+      "location": "ST312",
+      "group": "st312",
+      "groupName": "ST312 研究室",
+      "cpu": "i7-9700",
+      "cpuThreads": 8,
+      "ramGB": 32,
+      "gpus": [
+        {
+          "model": "GTX 1080 Ti",
+          "vramGB": 11,
+          "class": "consumer",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": false,
+      "ports": [],
+      "include": false,
+      "excludeReason": "relocated",
+      "countsForCapacity": false,
+      "edge": false
+    },
+    {
+      "id": "inv-18",
+      "ip": "192.0.2.38",
+      "label": "inv-18",
+      "owner": "",
+      "type": "Tower PC",
+      "os": "N/A",
+      "location": "ST312",
+      "group": "st312",
+      "groupName": "ST312 研究室",
+      "cpu": "Ultra 7 265K",
+      "cpuThreads": 20,
+      "ramGB": 128,
+      "gpus": [],
+      "virtual": false,
+      "reachable": false,
+      "ports": [],
+      "include": false,
+      "excludeReason": "relocated",
+      "countsForCapacity": false,
+      "edge": false
+    },
+    {
+      "id": "inv-19",
+      "ip": "192.0.2.39",
+      "label": "inv-19",
+      "owner": "",
+      "type": "Tower PC",
+      "os": "N/A",
+      "location": "ST312",
+      "group": "st312",
+      "groupName": "ST312 研究室",
+      "cpu": "i9-9960X",
+      "cpuThreads": 32,
+      "ramGB": 64,
+      "gpus": [
+        {
+          "model": "RTX 2080 Ti",
+          "vramGB": 11,
+          "class": "consumer",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": false,
+      "ports": [],
+      "include": false,
+      "excludeReason": "relocated",
+      "countsForCapacity": false,
+      "edge": false
+    },
+    {
+      "id": "inv-20",
+      "ip": "192.0.2.40",
+      "label": "inv-20",
+      "owner": "",
+      "type": "Tower PC",
+      "os": "N/A",
+      "location": "ST312",
+      "group": "st312",
+      "groupName": "ST312 研究室",
+      "cpu": "Ultra 7 265K",
+      "cpuThreads": 20,
+      "ramGB": 128,
+      "gpus": [
+        {
+          "model": "RTX 2080 Ti",
+          "vramGB": 11,
+          "class": "consumer",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": false,
+      "ports": [],
+      "include": false,
+      "excludeReason": "relocated",
+      "countsForCapacity": false,
+      "edge": false
+    },
+    {
+      "id": "inv-23",
+      "ip": null,
+      "label": "inv-23",
+      "owner": "",
+      "type": "Tower PC",
+      "os": "N/A",
+      "location": "ST312",
+      "group": "st312",
+      "groupName": "ST312 研究室",
+      "cpu": "AMD 7700",
+      "cpuThreads": 16,
+      "ramGB": 32,
+      "gpus": [
+        {
+          "model": "RTX 2080 Ti",
+          "vramGB": 11,
+          "class": "consumer",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": false,
+      "ports": [],
+      "include": false,
+      "excludeReason": "no-address",
+      "countsForCapacity": false,
+      "edge": false
+    },
+    {
+      "id": "inv-22",
+      "ip": "192.0.2.41",
+      "label": "inv-22",
+      "owner": "",
+      "type": "Tower PC",
+      "os": "N/A",
+      "location": "ST312",
+      "group": "st312",
+      "groupName": "ST312 研究室",
+      "cpu": "AMD 7700",
+      "cpuThreads": 16,
+      "ramGB": null,
+      "gpus": [
+        {
+          "model": "RTX 3060",
+          "vramGB": 12,
+          "class": "consumer",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": false,
+      "ports": [],
+      "include": false,
+      "excludeReason": "relocated",
+      "countsForCapacity": false,
+      "edge": false
+    },
+    {
+      "id": "inv-73",
+      "ip": null,
+      "label": "inv-73",
+      "owner": "",
+      "type": "Tower PC",
+      "os": "N/A",
+      "location": "ST312",
+      "group": "st312",
+      "groupName": "ST312 研究室",
+      "cpu": null,
+      "cpuThreads": null,
+      "ramGB": null,
+      "gpus": [
+        {
+          "model": "RTX 3060",
+          "vramGB": 12,
+          "class": "consumer",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": false,
+      "ports": [],
+      "include": false,
+      "excludeReason": "no-address",
+      "countsForCapacity": false,
+      "edge": false
+    },
+    {
+      "id": "inv-24",
+      "ip": "192.0.2.42",
+      "label": "inv-24",
+      "owner": "",
+      "type": "Tower PC",
+      "os": null,
+      "location": "ST312",
+      "group": "st312",
+      "groupName": "ST312 研究室",
+      "cpu": "i9-9960X",
+      "cpuThreads": 32,
+      "ramGB": null,
+      "gpus": [
+        {
+          "model": "TITAN RTX",
+          "vramGB": 24,
+          "class": "prosumer",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": false,
+      "ports": [],
+      "include": false,
+      "excludeReason": "relocated",
+      "countsForCapacity": false,
+      "edge": false
+    },
+    {
+      "id": "inv-26",
+      "ip": null,
+      "label": "inv-26",
+      "owner": "",
+      "type": "Notebook",
+      "os": "Ubuntu 22",
+      "location": "ST312",
+      "group": "st312",
+      "groupName": "ST312 研究室",
+      "cpu": "Ultra 9 185H",
+      "cpuThreads": 22,
+      "ramGB": 32,
+      "gpus": [
+        {
+          "model": "RTX 4090 Laptop",
+          "vramGB": 16,
+          "class": "laptop",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": false,
+      "ports": [],
+      "include": false,
+      "excludeReason": "no-address",
+      "countsForCapacity": false,
+      "edge": false
+    },
+    {
+      "id": "inv-27",
+      "ip": "192.0.2.7",
+      "label": "inv-27",
+      "owner": "",
+      "type": "Notebook",
+      "os": "Ubuntu 22",
+      "location": "ST312",
+      "group": "st312",
+      "groupName": "ST312 研究室",
+      "cpu": "i9-13980HX",
+      "cpuThreads": 32,
+      "ramGB": 64,
+      "gpus": [
+        {
+          "model": "RTX 4080 Laptop",
+          "vramGB": 12,
+          "class": "laptop",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": true,
+      "ports": [
+        22,
+        80,
+        443,
+        9100,
+        9835
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": true,
+      "edge": false
+    },
+    {
+      "id": "inv-25",
+      "ip": "192.0.2.43",
+      "label": "inv-25",
+      "owner": "",
+      "type": "Notebook",
+      "os": "Ubuntu 22",
+      "location": "ST430",
+      "group": "st430",
+      "groupName": "ST430 機房",
+      "cpu": "i9-14900HX",
+      "cpuThreads": 32,
+      "ramGB": 64,
+      "gpus": [
+        {
+          "model": "RTX 4090 Laptop",
+          "vramGB": 16,
+          "class": "laptop",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": true,
+      "ports": [
+        22,
+        80
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": true,
+      "edge": false
+    },
+    {
+      "id": "inv-65",
+      "ip": null,
+      "label": "inv-65",
+      "owner": "",
+      "type": "Edge",
+      "os": null,
+      "location": "ST312",
+      "group": "st312",
+      "groupName": "ST312 研究室",
+      "cpu": null,
+      "cpuThreads": null,
+      "ramGB": null,
+      "gpus": [],
+      "virtual": false,
+      "reachable": false,
+      "ports": [],
+      "include": false,
+      "excludeReason": "no-address",
+      "countsForCapacity": false,
+      "edge": true
+    },
+    {
+      "id": "inv-74",
+      "ip": null,
+      "label": "inv-74",
+      "owner": "",
+      "type": "Edge",
+      "os": null,
+      "location": "ST312",
+      "group": "st312",
+      "groupName": "ST312 研究室",
+      "cpu": null,
+      "cpuThreads": null,
+      "ramGB": null,
+      "gpus": [],
+      "virtual": false,
+      "reachable": false,
+      "ports": [],
+      "include": false,
+      "excludeReason": "no-address",
+      "countsForCapacity": false,
+      "edge": true
+    },
+    {
+      "id": "inv-32",
+      "ip": null,
+      "label": "inv-32",
+      "owner": "",
+      "type": "Edge",
+      "os": null,
+      "location": "ST312",
+      "group": "st312",
+      "groupName": "ST312 研究室",
+      "cpu": null,
+      "cpuThreads": null,
+      "ramGB": null,
+      "gpus": [],
+      "virtual": false,
+      "reachable": false,
+      "ports": [],
+      "include": false,
+      "excludeReason": "no-address",
+      "countsForCapacity": false,
+      "edge": true
+    },
+    {
+      "id": "inv-75",
+      "ip": null,
+      "label": "inv-75",
+      "owner": "",
+      "type": "Edge",
+      "os": null,
+      "location": "ST312",
+      "group": "st312",
+      "groupName": "ST312 研究室",
+      "cpu": null,
+      "cpuThreads": null,
+      "ramGB": null,
+      "gpus": [],
+      "virtual": false,
+      "reachable": false,
+      "ports": [],
+      "include": false,
+      "excludeReason": "no-address",
+      "countsForCapacity": false,
+      "edge": true
+    },
+    {
+      "id": "inv-76",
+      "ip": null,
+      "label": "inv-76",
+      "owner": "",
+      "type": "Edge",
+      "os": null,
+      "location": "ST312",
+      "group": "st312",
+      "groupName": "ST312 研究室",
+      "cpu": null,
+      "cpuThreads": null,
+      "ramGB": null,
+      "gpus": [],
+      "virtual": false,
+      "reachable": false,
+      "ports": [],
+      "include": false,
+      "excludeReason": "no-address",
+      "countsForCapacity": false,
+      "edge": true
+    },
+    {
+      "id": "inv-36",
+      "ip": null,
+      "label": "inv-36",
+      "owner": "",
+      "type": "Edge",
+      "os": null,
+      "location": "ST312",
+      "group": "st312",
+      "groupName": "ST312 研究室",
+      "cpu": null,
+      "cpuThreads": null,
+      "ramGB": null,
+      "gpus": [],
+      "virtual": false,
+      "reachable": false,
+      "ports": [],
+      "include": false,
+      "excludeReason": "no-address",
+      "countsForCapacity": false,
+      "edge": true
+    },
+    {
+      "id": "inv-77",
+      "ip": null,
+      "label": "inv-77",
+      "owner": "",
+      "type": "Edge",
+      "os": null,
+      "location": "非使用中財產",
+      "group": "other",
+      "groupName": "非使用中財產",
+      "cpu": null,
+      "cpuThreads": null,
+      "ramGB": null,
+      "gpus": [],
+      "virtual": false,
+      "reachable": false,
+      "ports": [],
+      "include": false,
+      "excludeReason": "no-address",
+      "countsForCapacity": false,
+      "edge": true
+    },
+    {
+      "id": "inv-78",
+      "ip": null,
+      "label": "inv-78",
+      "owner": "",
+      "type": "Edge",
+      "os": null,
+      "location": "非使用中財產",
+      "group": "other",
+      "groupName": "非使用中財產",
+      "cpu": null,
+      "cpuThreads": null,
+      "ramGB": null,
+      "gpus": [],
+      "virtual": false,
+      "reachable": false,
+      "ports": [],
+      "include": false,
+      "excludeReason": "no-address",
+      "countsForCapacity": false,
+      "edge": true
+    },
+    {
+      "id": "inv-79",
+      "ip": null,
+      "label": "inv-79",
+      "owner": "",
+      "type": "Edge",
+      "os": null,
+      "location": "非使用中財產",
+      "group": "other",
+      "groupName": "非使用中財產",
+      "cpu": null,
+      "cpuThreads": null,
+      "ramGB": null,
+      "gpus": [],
+      "virtual": false,
+      "reachable": false,
+      "ports": [],
+      "include": false,
+      "excludeReason": "no-address",
+      "countsForCapacity": false,
+      "edge": true
+    },
+    {
+      "id": "inv-37",
+      "ip": "192.0.2.44",
+      "label": "inv-37",
+      "owner": "",
+      "type": "Server",
+      "os": "CentOS Stream 9",
+      "location": "ST430",
+      "group": "cluster",
+      "groupName": "叢集實體節點",
+      "cpu": "Intel i9-10980XE (18C)",
+      "cpuThreads": 36,
+      "ramGB": 256,
+      "gpus": [
+        {
+          "model": "RTX 2080 Ti",
+          "vramGB": 11,
+          "class": "consumer",
+          "passthrough": true
+        }
+      ],
+      "virtual": false,
+      "reachable": true,
+      "ports": [
+        22,
+        80,
+        443,
+        9100
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": true,
+      "edge": false
+    },
+    {
+      "id": "inv-38",
+      "ip": "192.0.2.45",
+      "label": "inv-38",
+      "owner": "",
+      "type": "Server",
+      "os": "CentOS Stream 9",
+      "location": "ST430",
+      "group": "cluster",
+      "groupName": "叢集實體節點",
+      "cpu": "Intel i9-9980XE (18C)",
+      "cpuThreads": 36,
+      "ramGB": 128,
+      "gpus": [
+        {
+          "model": "RTX 2080 Ti",
+          "vramGB": 11,
+          "class": "consumer",
+          "passthrough": true
+        }
+      ],
+      "virtual": false,
+      "reachable": true,
+      "ports": [
+        22,
+        443,
+        9100
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": true,
+      "edge": false
+    },
+    {
+      "id": "inv-39",
+      "ip": "192.0.2.46",
+      "label": "inv-39",
+      "owner": "",
+      "type": "Server",
+      "os": "CentOS Stream 9",
+      "location": "ST430",
+      "group": "cluster",
+      "groupName": "叢集實體節點",
+      "cpu": "Intel i9-12900K",
+      "cpuThreads": 24,
+      "ramGB": 128,
+      "gpus": [
+        {
+          "model": "RTX 3060",
+          "vramGB": 12,
+          "class": "consumer",
+          "passthrough": true
+        }
+      ],
+      "virtual": false,
+      "reachable": true,
+      "ports": [
+        22,
+        80,
+        443,
+        9100
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": true,
+      "edge": false
+    },
+    {
+      "id": "inv-40",
+      "ip": "192.0.2.8",
+      "label": "inv-40",
+      "owner": "",
+      "type": "Server",
+      "os": "Debian 12",
+      "location": "ST430",
+      "group": "cluster",
+      "groupName": "叢集實體節點",
+      "cpu": "Intel i9-7920X (12C)",
+      "cpuThreads": 24,
+      "ramGB": 64,
+      "gpus": [],
+      "virtual": false,
+      "reachable": true,
+      "ports": [
+        22,
+        8006,
+        9100
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": true,
+      "edge": false
+    },
+    {
+      "id": "inv-41",
+      "ip": "192.0.2.9",
+      "label": "inv-41",
+      "owner": "",
+      "type": "Server",
+      "os": "Debian 12",
+      "location": "ST430",
+      "group": "cluster",
+      "groupName": "叢集實體節點",
+      "cpu": "Intel i9-9980XE (18C)",
+      "cpuThreads": 36,
+      "ramGB": 32,
+      "gpus": [
+        {
+          "model": "GeForce 210",
+          "vramGB": 1,
+          "class": "display-only",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": true,
+      "ports": [
+        22,
+        8006,
+        9100
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": true,
+      "edge": false
+    },
+    {
+      "id": "inv-42",
+      "ip": "192.0.2.10",
+      "label": "inv-42",
+      "owner": "",
+      "type": "Server",
+      "os": "Debian 12",
+      "location": "ST430",
+      "group": "cluster",
+      "groupName": "叢集實體節點",
+      "cpu": "Intel i9-9960X (16C)",
+      "cpuThreads": 32,
+      "ramGB": 64,
+      "gpus": [
+        {
+          "model": "RTX 2060",
+          "vramGB": 6,
+          "class": "consumer",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": true,
+      "ports": [
+        22,
+        8006,
+        9100
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": true,
+      "edge": false
+    },
+    {
+      "id": "inv-43",
+      "ip": "192.0.2.12",
+      "label": "inv-43",
+      "owner": "",
+      "type": "Server",
+      "os": "Debian 12",
+      "location": "ST430",
+      "group": "cluster",
+      "groupName": "叢集實體節點",
+      "cpu": "AMD Threadripper 3970X (32C)",
+      "cpuThreads": 64,
+      "ramGB": 256,
+      "gpus": [
+        {
+          "model": "RTX 2080 Ti",
+          "vramGB": 11,
+          "class": "consumer",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": true,
+      "ports": [
+        22,
+        8006,
+        9100
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": true,
+      "edge": false
+    },
+    {
+      "id": "inv-44",
+      "ip": "192.0.2.13",
+      "label": "inv-44",
+      "owner": "",
+      "type": "Server",
+      "os": "Debian 12",
+      "location": "ST430",
+      "group": "cluster",
+      "groupName": "叢集實體節點",
+      "cpu": "Intel i7-12700",
+      "cpuThreads": 20,
+      "ramGB": 64,
+      "gpus": [],
+      "virtual": false,
+      "reachable": true,
+      "ports": [
+        22,
+        8006,
+        9100
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": true,
+      "edge": false
+    },
+    {
+      "id": "inv-45",
+      "ip": "192.0.2.14",
+      "label": "inv-45",
+      "owner": "",
+      "type": "Server",
+      "os": "Debian 12",
+      "location": "ST430",
+      "group": "cluster",
+      "groupName": "叢集實體節點",
+      "cpu": "Intel i7-12700",
+      "cpuThreads": 20,
+      "ramGB": 64,
+      "gpus": [],
+      "virtual": false,
+      "reachable": true,
+      "ports": [
+        22,
+        8006,
+        9100
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": true,
+      "edge": false
+    },
+    {
+      "id": "inv-46",
+      "ip": "192.0.2.15",
+      "label": "inv-46",
+      "owner": "",
+      "type": "Server",
+      "os": "Debian 12",
+      "location": "ST430",
+      "group": "cluster",
+      "groupName": "叢集實體節點",
+      "cpu": "Intel i7-14700",
+      "cpuThreads": 28,
+      "ramGB": 32,
+      "gpus": [],
+      "virtual": false,
+      "reachable": true,
+      "ports": [
+        22,
+        8006,
+        9100
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": true,
+      "edge": false
+    },
+    {
+      "id": "inv-47",
+      "ip": "192.0.2.47",
+      "label": "inv-47",
+      "owner": "",
+      "type": "Server",
+      "os": "Debian 13",
+      "location": "ST430",
+      "group": "cluster",
+      "groupName": "叢集實體節點",
+      "cpu": "Intel i7-12700",
+      "cpuThreads": 20,
+      "ramGB": 16,
+      "gpus": [
+        {
+          "model": "Intel iGPU",
+          "vramGB": 0,
+          "class": "display-only",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": true,
+      "ports": [
+        22
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": true,
+      "edge": false
+    },
+    {
+      "id": "inv-48",
+      "ip": "192.0.2.48",
+      "label": "inv-48",
+      "owner": "",
+      "type": "VM",
+      "os": "Ubuntu 24.04",
+      "location": "ST430",
+      "group": "st430",
+      "groupName": "ST430 機房",
+      "cpu": "2 vCPU (QEMU)",
+      "cpuThreads": 2,
+      "ramGB": 32,
+      "gpus": [],
+      "virtual": true,
+      "reachable": true,
+      "ports": [
+        22
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": false,
+      "edge": false
+    },
+    {
+      "id": "inv-49",
+      "ip": "192.0.2.16",
+      "label": "inv-49",
+      "owner": "",
+      "type": "VM",
+      "os": "Ubuntu 24.04",
+      "location": "ST430",
+      "group": "st430",
+      "groupName": "ST430 機房",
+      "cpu": "16 vCPU",
+      "cpuThreads": 16,
+      "ramGB": 16,
+      "gpus": [],
+      "virtual": true,
+      "reachable": true,
+      "ports": [
+        22,
+        80,
+        443,
+        9100
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": false,
+      "edge": false
+    },
+    {
+      "id": "inv-50",
+      "ip": "192.0.2.17",
+      "label": "inv-50",
+      "owner": "",
+      "type": "VM",
+      "os": "Ubuntu 24.04",
+      "location": "ST430",
+      "group": "st430",
+      "groupName": "ST430 機房",
+      "cpu": "12 vCPU",
+      "cpuThreads": 12,
+      "ramGB": 12,
+      "gpus": [],
+      "virtual": true,
+      "reachable": true,
+      "ports": [
+        22,
+        80,
+        443,
+        9100
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": false,
+      "edge": false
+    },
+    {
+      "id": "inv-51",
+      "ip": "192.0.2.18",
+      "label": "inv-51",
+      "owner": "",
+      "type": "VM",
+      "os": "Ubuntu 24.04",
+      "location": "ST430",
+      "group": "st430",
+      "groupName": "ST430 機房",
+      "cpu": "4 vCPU",
+      "cpuThreads": 4,
+      "ramGB": 16,
+      "gpus": [],
+      "virtual": true,
+      "reachable": true,
+      "ports": [
+        22,
+        80,
+        443,
+        9100
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": false,
+      "edge": false
+    },
+    {
+      "id": "inv-52",
+      "ip": "192.0.2.19",
+      "label": "inv-52",
+      "owner": "",
+      "type": "VM",
+      "os": "Ubuntu 24.04",
+      "location": "ST430",
+      "group": "st430",
+      "groupName": "ST430 機房",
+      "cpu": "8 vCPU",
+      "cpuThreads": 8,
+      "ramGB": 32,
+      "gpus": [
+        {
+          "model": "RTX 2080 Ti",
+          "vramGB": 11,
+          "class": "consumer",
+          "passthrough": true
+        }
+      ],
+      "virtual": true,
+      "reachable": true,
+      "ports": [
+        22,
+        80,
+        443,
+        9100,
+        9835
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": false,
+      "edge": false
+    },
+    {
+      "id": "inv-53",
+      "ip": "192.0.2.20",
+      "label": "inv-53",
+      "owner": "",
+      "type": "VM",
+      "os": "Ubuntu 24.04",
+      "location": "ST430",
+      "group": "st430",
+      "groupName": "ST430 機房",
+      "cpu": "8 vCPU",
+      "cpuThreads": 8,
+      "ramGB": 32,
+      "gpus": [
+        {
+          "model": "RTX 2080 Ti",
+          "vramGB": 11,
+          "class": "consumer",
+          "passthrough": true
+        }
+      ],
+      "virtual": true,
+      "reachable": true,
+      "ports": [
+        22,
+        80,
+        443,
+        9100,
+        9835
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": false,
+      "edge": false
+    },
+    {
+      "id": "inv-54",
+      "ip": "192.0.2.21",
+      "label": "inv-54",
+      "owner": "",
+      "type": "VM",
+      "os": "Ubuntu 24.04",
+      "location": "ST430",
+      "group": "st430",
+      "groupName": "ST430 機房",
+      "cpu": "8 vCPU",
+      "cpuThreads": 8,
+      "ramGB": 32,
+      "gpus": [
+        {
+          "model": "RTX 3060",
+          "vramGB": 12,
+          "class": "consumer",
+          "passthrough": true
+        }
+      ],
+      "virtual": true,
+      "reachable": true,
+      "ports": [
+        22,
+        80,
+        443,
+        9100,
+        9835
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": false,
+      "edge": false
+    },
+    {
+      "id": "inv-55",
+      "ip": "192.0.2.22",
+      "label": "inv-55",
+      "owner": "",
+      "type": "Server",
+      "os": "Debian 12",
+      "location": "ST430",
+      "group": "cluster",
+      "groupName": "叢集實體節點",
+      "cpu": "Intel i9-9960X (16C)",
+      "cpuThreads": 32,
+      "ramGB": 128,
+      "gpus": [
+        {
+          "model": "GeForce 210",
+          "vramGB": 1,
+          "class": "display-only",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": true,
+      "ports": [
+        22,
+        8006,
+        9100
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": true,
+      "edge": false
+    },
+    {
+      "id": "inv-56",
+      "ip": "192.0.2.23",
+      "label": "inv-56",
+      "owner": "",
+      "type": "VM",
+      "os": "Ubuntu 22.04",
+      "location": "ST430",
+      "group": "st430",
+      "groupName": "ST430 機房",
+      "cpu": "2 vCPU (QEMU)",
+      "cpuThreads": 2,
+      "ramGB": 10,
+      "gpus": [],
+      "virtual": true,
+      "reachable": true,
+      "ports": [
+        22,
+        80,
+        9100
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": false,
+      "edge": false
+    },
+    {
+      "id": "inv-57",
+      "ip": "192.0.2.49",
+      "label": "inv-57",
+      "owner": "",
+      "type": "Tower PC",
+      "os": "Ubuntu 26",
+      "location": "ST430",
+      "group": "st430",
+      "groupName": "ST430 機房",
+      "cpu": "AMD 7950X",
+      "cpuThreads": 32,
+      "ramGB": 64,
+      "gpus": [
+        {
+          "model": "RTX 3060",
+          "vramGB": 12,
+          "class": "consumer",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": true,
+      "ports": [
+        30678
+      ],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": true,
+      "edge": false
+    },
+    {
+      "id": "inv-80",
+      "ip": null,
+      "label": "inv-80",
+      "owner": "",
+      "type": "Tower PC",
+      "os": "Ubuntu 22",
+      "location": "ST430",
+      "group": "st430",
+      "groupName": "ST430 機房",
+      "cpu": "i9-14900K",
+      "cpuThreads": 32,
+      "ramGB": 128,
+      "gpus": [
+        {
+          "model": "RTX 3060",
+          "vramGB": 12,
+          "class": "consumer",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": false,
+      "ports": [],
+      "include": false,
+      "excludeReason": "no-address",
+      "countsForCapacity": false,
+      "edge": false
+    },
+    {
+      "id": "inv-72",
+      "ip": "192.0.2.50",
+      "label": "inv-72",
+      "owner": "",
+      "type": "Server",
+      "os": "Ubuntu 24.04",
+      "location": "ST429",
+      "group": "st429",
+      "groupName": "ST429 研究室",
+      "cpu": "Ultra 7 265K",
+      "cpuThreads": 20,
+      "ramGB": 32,
+      "gpus": [
+        {
+          "model": "RTX 5090",
+          "vramGB": 32,
+          "class": "consumer",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": true,
+      "ports": [],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": true,
+      "edge": false
+    },
+    {
+      "id": "inv-81",
+      "ip": null,
+      "label": "inv-81",
+      "owner": "",
+      "type": "Tower PC",
+      "os": "Ubuntu 22",
+      "location": "ST430",
+      "group": "st430",
+      "groupName": "ST430 機房",
+      "cpu": "AMD 3990X",
+      "cpuThreads": 128,
+      "ramGB": 256,
+      "gpus": [
+        {
+          "model": "RTX 4060 Ti",
+          "vramGB": 16,
+          "class": "consumer",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": false,
+      "ports": [],
+      "include": false,
+      "excludeReason": "no-address",
+      "countsForCapacity": false,
+      "edge": false
+    },
+    {
+      "id": "inv-82",
+      "ip": null,
+      "label": "inv-82",
+      "owner": "",
+      "type": "Tower PC",
+      "os": "Ubuntu 22",
+      "location": "ST430",
+      "group": "st430",
+      "groupName": "ST430 機房",
+      "cpu": "i9-14900K",
+      "cpuThreads": 32,
+      "ramGB": 128,
+      "gpus": [
+        {
+          "model": "RTX 4060 Ti",
+          "vramGB": 16,
+          "class": "consumer",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": false,
+      "ports": [],
+      "include": false,
+      "excludeReason": "no-address",
+      "countsForCapacity": false,
+      "edge": false
+    },
+    {
+      "id": "inv-83",
+      "ip": null,
+      "label": "inv-83",
+      "owner": "",
+      "type": "Tower PC",
+      "os": "Ubuntu 22",
+      "location": "ST430",
+      "group": "st430",
+      "groupName": "ST430 機房",
+      "cpu": "AMD 9950X",
+      "cpuThreads": 32,
+      "ramGB": 192,
+      "gpus": [
+        {
+          "model": "RTX 4070 Ti SUPER",
+          "vramGB": 16,
+          "class": "consumer",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": false,
+      "ports": [],
+      "include": false,
+      "excludeReason": "no-address",
+      "countsForCapacity": false,
+      "edge": false
+    },
+    {
+      "id": "inv-62",
+      "ip": null,
+      "label": "inv-62",
+      "owner": "",
+      "type": "Tower PC",
+      "os": "Ubuntu 24",
+      "location": "ST430",
+      "group": "st430",
+      "groupName": "ST430 機房",
+      "cpu": "AMD 7950X",
+      "cpuThreads": 32,
+      "ramGB": 128,
+      "gpus": [],
+      "virtual": false,
+      "reachable": false,
+      "ports": [],
+      "include": false,
+      "excludeReason": "no-address",
+      "countsForCapacity": false,
+      "edge": false
+    },
+    {
+      "id": "inv-84",
+      "ip": null,
+      "label": "inv-84",
+      "owner": "",
+      "type": "Edge",
+      "os": null,
+      "location": "ST429",
+      "group": "st429",
+      "groupName": "ST429 研究室",
+      "cpu": null,
+      "cpuThreads": null,
+      "ramGB": null,
+      "gpus": [],
+      "virtual": false,
+      "reachable": false,
+      "ports": [],
+      "include": false,
+      "excludeReason": "no-address",
+      "countsForCapacity": false,
+      "edge": true
+    },
+    {
+      "id": "inv-85",
+      "ip": null,
+      "label": "inv-85",
+      "owner": "",
+      "type": "Edge",
+      "os": null,
+      "location": "ST429",
+      "group": "st429",
+      "groupName": "ST429 研究室",
+      "cpu": null,
+      "cpuThreads": null,
+      "ramGB": null,
+      "gpus": [],
+      "virtual": false,
+      "reachable": false,
+      "ports": [],
+      "include": false,
+      "excludeReason": "no-address",
+      "countsForCapacity": false,
+      "edge": true
+    },
+    {
+      "id": "inv-86",
+      "ip": null,
+      "label": "inv-86",
+      "owner": "",
+      "type": "Edge",
+      "os": null,
+      "location": "ST429",
+      "group": "st429",
+      "groupName": "ST429 研究室",
+      "cpu": null,
+      "cpuThreads": null,
+      "ramGB": null,
+      "gpus": [],
+      "virtual": false,
+      "reachable": false,
+      "ports": [],
+      "include": false,
+      "excludeReason": "no-address",
+      "countsForCapacity": false,
+      "edge": true
+    },
+    {
+      "id": "inv-66",
+      "ip": "192.0.2.51",
+      "label": "inv-66",
+      "owner": "",
+      "type": "Edge",
+      "os": null,
+      "location": "ST429",
+      "group": "st429",
+      "groupName": "ST429 研究室",
+      "cpu": "NVIDIA Carmel 6C",
+      "cpuThreads": 6,
+      "ramGB": 8,
+      "gpus": [
+        {
+          "model": "Jetson Xavier NX (384-core Volta)",
+          "vramGB": 8,
+          "class": "edge",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": false,
+      "ports": [],
+      "include": false,
+      "excludeReason": "retired",
+      "countsForCapacity": false,
+      "edge": true
+    },
+    {
+      "id": "inv-67",
+      "ip": null,
+      "label": "inv-67",
+      "owner": "",
+      "type": "Edge",
+      "os": null,
+      "location": "ST429",
+      "group": "st429",
+      "groupName": "ST429 研究室",
+      "cpu": null,
+      "cpuThreads": null,
+      "ramGB": null,
+      "gpus": [],
+      "virtual": false,
+      "reachable": false,
+      "ports": [],
+      "include": false,
+      "excludeReason": "no-address",
+      "countsForCapacity": false,
+      "edge": true
+    },
+    {
+      "id": "inv-68",
+      "ip": "192.0.2.52",
+      "label": "inv-68",
+      "owner": "",
+      "type": "Edge",
+      "os": null,
+      "location": "ST429",
+      "group": "st429",
+      "groupName": "ST429 研究室",
+      "cpu": "Arm Cortex-A78AE 6C",
+      "cpuThreads": 6,
+      "ramGB": 8,
+      "gpus": [
+        {
+          "model": "Jetson Orin Nano (1024-core Ampere)",
+          "vramGB": 8,
+          "class": "edge",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": false,
+      "ports": [],
+      "include": false,
+      "excludeReason": "retired",
+      "countsForCapacity": false,
+      "edge": true
+    },
+    {
+      "id": "inv-69",
+      "ip": null,
+      "label": "inv-69",
+      "owner": "",
+      "type": "Tower PC",
+      "os": null,
+      "location": "ST429",
+      "group": "st429",
+      "groupName": "ST429 研究室",
+      "cpu": null,
+      "cpuThreads": null,
+      "ramGB": null,
+      "gpus": [
+        {
+          "model": "RTX 3060",
+          "vramGB": 12,
+          "class": "consumer",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": false,
+      "ports": [],
+      "include": false,
+      "excludeReason": "no-address",
+      "countsForCapacity": false,
+      "edge": false
+    },
+    {
+      "id": "inv-70",
+      "ip": null,
+      "label": "inv-70",
+      "owner": "",
+      "type": "Tower PC",
+      "os": null,
+      "location": "ST429",
+      "group": "st429",
+      "groupName": "ST429 研究室",
+      "cpu": null,
+      "cpuThreads": null,
+      "ramGB": null,
+      "gpus": [
+        {
+          "model": "RTX 2080 Ti",
+          "vramGB": 11,
+          "class": "consumer",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": false,
+      "ports": [],
+      "include": false,
+      "excludeReason": "no-address",
+      "countsForCapacity": false,
+      "edge": false
+    },
+    {
+      "id": "inv-71",
+      "ip": null,
+      "label": "inv-71",
+      "owner": "",
+      "type": "Tower PC",
+      "os": null,
+      "location": "ST429",
+      "group": "st429",
+      "groupName": "ST429 研究室",
+      "cpu": null,
+      "cpuThreads": null,
+      "ramGB": null,
+      "gpus": [
+        {
+          "model": "RTX 2080 Ti",
+          "vramGB": 11,
+          "class": "consumer",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": false,
+      "ports": [],
+      "include": false,
+      "excludeReason": "no-address",
+      "countsForCapacity": false,
+      "edge": false
+    },
+    {
+      "id": "inv-58",
+      "ip": "192.0.2.24",
+      "label": "inv-58",
+      "owner": "",
+      "type": "Tower PC",
+      "os": "Ubuntu 24.04",
+      "location": "ST430",
+      "group": "st430",
+      "groupName": "ST430 機房",
+      "cpu": "AMD 7950X",
+      "cpuThreads": 32,
+      "ramGB": 128,
+      "gpus": [
+        {
+          "model": "RTX 3060",
+          "vramGB": 12,
+          "class": "consumer",
+          "passthrough": false
+        }
+      ],
+      "virtual": false,
+      "reachable": true,
+      "ports": [],
+      "include": true,
+      "excludeReason": null,
+      "countsForCapacity": true,
+      "edge": false
+    }
+  ]
+}

@@ -1,0 +1,442 @@
+{
+  "probedAt": "2026-12-13T19:11:34+00:00",
+  "hosts": {
+    "192.0.2.23": {
+      "ip": "192.0.2.23",
+      "ping": true,
+      "ports": [
+        22,
+        80,
+        9100
+      ],
+      "reachable": true
+    },
+    "192.0.2.7": {
+      "ip": "192.0.2.7",
+      "ping": true,
+      "ports": [
+        22,
+        80,
+        443,
+        9100,
+        9835
+      ],
+      "reachable": true
+    },
+    "192.0.2.4": {
+      "ip": "192.0.2.4",
+      "ping": true,
+      "ports": [
+        30678,
+        9100,
+        9835
+      ],
+      "reachable": true
+    },
+    "192.0.2.3": {
+      "ip": "192.0.2.3",
+      "ping": true,
+      "ports": [
+        30678,
+        80,
+        443,
+        9100,
+        9835
+      ],
+      "reachable": true
+    },
+    "192.0.2.5": {
+      "ip": "192.0.2.5",
+      "ping": true,
+      "ports": [
+        30678,
+        9100,
+        9835
+      ],
+      "reachable": true
+    },
+    "192.0.2.2": {
+      "ip": "192.0.2.2",
+      "ping": true,
+      "ports": [
+        22,
+        9100,
+        9835
+      ],
+      "reachable": true
+    },
+    "192.0.2.26": {
+      "ip": "192.0.2.26",
+      "ping": true,
+      "ports": [
+        22,
+        9100,
+        9835
+      ],
+      "reachable": true
+    },
+    "192.0.2.27": {
+      "ip": "192.0.2.27",
+      "ping": true,
+      "ports": [
+        30678
+      ],
+      "reachable": true
+    },
+    "192.0.2.28": {
+      "ip": "192.0.2.28",
+      "ping": true,
+      "ports": [
+        30678,
+        80,
+        443
+      ],
+      "reachable": true
+    },
+    "192.0.2.25": {
+      "ip": "192.0.2.25",
+      "ping": true,
+      "ports": [
+        22,
+        80,
+        443,
+        9100,
+        9835
+      ],
+      "reachable": true
+    },
+    "192.0.2.29": {
+      "ip": "192.0.2.29",
+      "ping": true,
+      "ports": [
+        30678
+      ],
+      "reachable": true
+    },
+    "192.0.2.33": {
+      "ip": "192.0.2.33",
+      "ping": true,
+      "ports": [
+        30678,
+        80
+      ],
+      "reachable": true
+    },
+    "192.0.2.34": {
+      "ip": "192.0.2.34",
+      "ping": true,
+      "ports": [
+        30678
+      ],
+      "reachable": true
+    },
+    "192.0.2.30": {
+      "ip": "192.0.2.30",
+      "ping": true,
+      "ports": [
+        22,
+        80,
+        443
+      ],
+      "reachable": true
+    },
+    "192.0.2.31": {
+      "ip": "192.0.2.31",
+      "ping": true,
+      "ports": [
+        22,
+        80
+      ],
+      "reachable": true
+    },
+    "192.0.2.35": {
+      "ip": "192.0.2.35",
+      "ping": false,
+      "ports": [],
+      "reachable": false
+    },
+    "192.0.2.32": {
+      "ip": "192.0.2.32",
+      "ping": true,
+      "ports": [
+        30678,
+        80
+      ],
+      "reachable": true
+    },
+    "192.0.2.40": {
+      "ip": "192.0.2.40",
+      "ping": false,
+      "ports": [],
+      "reachable": false
+    },
+    "192.0.2.42": {
+      "ip": "192.0.2.42",
+      "ping": false,
+      "ports": [],
+      "reachable": false
+    },
+    "192.0.2.41": {
+      "ip": "192.0.2.41",
+      "ping": false,
+      "ports": [],
+      "reachable": false
+    },
+    "192.0.2.36": {
+      "ip": "192.0.2.36",
+      "ping": false,
+      "ports": [],
+      "reachable": false
+    },
+    "192.0.2.37": {
+      "ip": "192.0.2.37",
+      "ping": false,
+      "ports": [],
+      "reachable": false
+    },
+    "192.0.2.38": {
+      "ip": "192.0.2.38",
+      "ping": false,
+      "ports": [],
+      "reachable": false
+    },
+    "192.0.2.39": {
+      "ip": "192.0.2.39",
+      "ping": false,
+      "ports": [],
+      "reachable": false
+    },
+    "192.0.2.51": {
+      "ip": "192.0.2.51",
+      "ping": false,
+      "ports": [],
+      "reachable": false
+    },
+    "192.0.2.52": {
+      "ip": "192.0.2.52",
+      "ping": false,
+      "ports": [],
+      "reachable": false
+    },
+    "192.0.2.50": {
+      "ip": "192.0.2.50",
+      "ping": false,
+      "ports": [],
+      "reachable": false
+    },
+    "192.0.2.47": {
+      "ip": "192.0.2.47",
+      "ping": true,
+      "ports": [
+        22
+      ],
+      "reachable": true
+    },
+    "192.0.2.48": {
+      "ip": "192.0.2.48",
+      "ping": true,
+      "ports": [
+        22
+      ],
+      "reachable": true
+    },
+    "192.0.2.8": {
+      "ip": "192.0.2.8",
+      "ping": true,
+      "ports": [
+        22,
+        8006,
+        9100
+      ],
+      "reachable": true
+    },
+    "192.0.2.9": {
+      "ip": "192.0.2.9",
+      "ping": true,
+      "ports": [
+        22,
+        8006,
+        9100
+      ],
+      "reachable": true
+    },
+    "192.0.2.10": {
+      "ip": "192.0.2.10",
+      "ping": true,
+      "ports": [
+        22,
+        8006,
+        9100
+      ],
+      "reachable": true
+    },
+    "192.0.2.12": {
+      "ip": "192.0.2.12",
+      "ping": true,
+      "ports": [
+        22,
+        8006,
+        9100
+      ],
+      "reachable": true
+    },
+    "192.0.2.13": {
+      "ip": "192.0.2.13",
+      "ping": true,
+      "ports": [
+        22,
+        8006,
+        9100
+      ],
+      "reachable": true
+    },
+    "192.0.2.14": {
+      "ip": "192.0.2.14",
+      "ping": true,
+      "ports": [
+        22,
+        8006,
+        9100
+      ],
+      "reachable": true
+    },
+    "192.0.2.15": {
+      "ip": "192.0.2.15",
+      "ping": true,
+      "ports": [
+        22,
+        8006,
+        9100
+      ],
+      "reachable": true
+    },
+    "192.0.2.43": {
+      "ip": "192.0.2.43",
+      "ping": true,
+      "ports": [
+        22,
+        80
+      ],
+      "reachable": true
+    },
+    "192.0.2.49": {
+      "ip": "192.0.2.49",
+      "ping": true,
+      "ports": [
+        30678
+      ],
+      "reachable": true
+    },
+    "192.0.2.21": {
+      "ip": "192.0.2.21",
+      "ping": true,
+      "ports": [
+        22,
+        80,
+        443,
+        9100,
+        9835
+      ],
+      "reachable": true
+    },
+    "192.0.2.19": {
+      "ip": "192.0.2.19",
+      "ping": true,
+      "ports": [
+        22,
+        80,
+        443,
+        9100,
+        9835
+      ],
+      "reachable": true
+    },
+    "192.0.2.22": {
+      "ip": "192.0.2.22",
+      "ping": true,
+      "ports": [
+        22,
+        8006,
+        9100
+      ],
+      "reachable": true
+    },
+    "192.0.2.20": {
+      "ip": "192.0.2.20",
+      "ping": true,
+      "ports": [
+        22,
+        80,
+        443,
+        9100,
+        9835
+      ],
+      "reachable": true
+    },
+    "192.0.2.16": {
+      "ip": "192.0.2.16",
+      "ping": true,
+      "ports": [
+        22,
+        80,
+        443,
+        9100
+      ],
+      "reachable": true
+    },
+    "192.0.2.17": {
+      "ip": "192.0.2.17",
+      "ping": true,
+      "ports": [
+        22,
+        80,
+        443,
+        9100
+      ],
+      "reachable": true
+    },
+    "192.0.2.18": {
+      "ip": "192.0.2.18",
+      "ping": true,
+      "ports": [
+        22,
+        80,
+        443,
+        9100
+      ],
+      "reachable": true
+    },
+    "192.0.2.44": {
+      "ip": "192.0.2.44",
+      "ping": true,
+      "ports": [
+        22,
+        80,
+        443,
+        9100
+      ],
+      "reachable": true
+    },
+    "192.0.2.45": {
+      "ip": "192.0.2.45",
+      "ping": true,
+      "ports": [
+        22,
+        443,
+        9100
+      ],
+      "reachable": true
+    },
+    "192.0.2.46": {
+      "ip": "192.0.2.46",
+      "ping": true,
+      "ports": [
+        22,
+        80,
+        443,
+        9100
+      ],
+      "reachable": true
+    }
+  }
+}

@@ -1,0 +1,5 @@
+# Files that run on Linux hosts must keep LF even when checked out on Windows
+# (core.autocrlf=true), or `curl ... | sh` fails on the CR characters.
+agent/** text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
