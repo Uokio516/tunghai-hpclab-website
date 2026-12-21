@@ -47,14 +47,19 @@ function inventoryText(value: string | null | undefined, language: Language) {
   if (!value || language !== "en") return value || "";
   return value
     .replaceAll("叢集實體節點", "Physical cluster node")
-    .replaceAll("圖書館", "Library")
+    .replaceAll("圖書館館長室", "Library Director's Office")
+    .replaceAll("館長室", "Library Director's Office")
+    .replaceAll("總務處", "General Affairs Office")
+    .replaceAll("教安組", "Campus Security Section")
+    .replaceAll(/圖書館\s*/g, "Library ")
     .replaceAll("研究室", "lab")
     .replaceAll("機房", "server room")
     .replaceAll("節點", "node")
     .replaceAll("實驗室", "lab")
     .replaceAll("虛擬機", "virtual machine")
     .replaceAll("工作站", "workstation")
-    .replaceAll("伺服器", "server");
+    .replaceAll("伺服器", "server")
+    .trim();
 }
 
 // Single-card compute order, fastest first. Cards not listed sort after these, and
