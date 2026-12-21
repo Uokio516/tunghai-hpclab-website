@@ -10,8 +10,11 @@ purpose, without prior written permission from the High Performance Computing
 Laboratory, Tunghai University.
 
 Third-party libraries used by this project remain under their own licenses.
+The background music in public/audio is original, rendered with the FluidR3_GM
+soundfont (MIT License).
 
 本儲存庫（含原始碼、頁面設計、插圖、圖示、文字及其他內容）之著作權屬於
 東海大學高效能計算實驗室所有，並未授權任何人使用。除在代管平台上瀏覽外，
 未經本實驗室事前書面同意，不得以任何方式複製、修改、散布、公開傳輸或使用
 其全部或一部分。本專案所使用之第三方函式庫，仍依其各自授權條款辦理。
+public/audio 中的背景音樂為本實驗室原創作品，以 FluidR3_GM 音色庫（MIT 授權）製作。

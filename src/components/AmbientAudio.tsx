@@ -3,16 +3,25 @@ import { createPortal } from "react-dom";
 import { ChevronDown, ChevronUp, Music2, Pause, Play, Volume2, VolumeX, X } from "lucide-react";
 import { useLocale } from "../lib/locale";
 
-// Original, sample-free arrangements. Audio starts only after a user click.
+// Original compositions. Audio starts only after a user click.
+// File tracks are rendered from our own MIDI with the FluidR3_GM soundfont (MIT licence);
+// synth tracks are generated live with Web Audio.
 type Chord = { bass: number; keys: readonly number[]; melody: readonly number[] };
 type Style = "swing" | "rain" | "bossa" | "waltz";
-type Track = { id: string; name: string; mood: string; bpm: number; style: Style; chords: readonly Chord[] };
+type SynthTrack = { id: string; name: string; mood: string; moodEn: string; bpm: number; style: Style; chords: readonly Chord[] };
+type FileTrack = { id: string; name: string; mood: string; moodEn: string; src: string };
+type Track = SynthTrack | FileTrack;
 const VOLUME_KEY = "hpclab-cafe-volume";
 const TRACK_KEY = "hpclab-cafe-track";
 // The synthesized notes peak far below full scale; lift the mix before compression.
 const MASTER_LEVEL = 4;
+// File tracks are loudness-normalised near full scale; undo most of the synth make-up gain.
+const FILE_TRIM = 0.3;
 const TRACKS: readonly Track[] = [
-  { id: "cafe-session", name: "Café Session", mood: "柔和爵士", bpm: 76, style: "swing", chords: [
+  { id: "late-night-study", name: "Late Night Study", mood: "深夜讀書", moodEn: "Piano trio", src: "/audio/late-night-study.mp3" },
+  { id: "autumn-street", name: "Autumn Street", mood: "秋日街角", moodEn: "Swing", src: "/audio/autumn-street.mp3" },
+  { id: "sunday-bossa", name: "Sunday Bossa", mood: "星期天巴薩", moodEn: "Bossa nova", src: "/audio/sunday-bossa.mp3" },
+  { id: "cafe-session", name: "Café Session", mood: "柔和爵士", moodEn: "Soft jazz", bpm: 76, style: "swing", chords: [
     { bass: 36, keys: [60, 64, 67, 71, 74], melody: [76, 79, 74, 71] },
     { bass: 45, keys: [60, 64, 67, 71, 76], melody: [76, 72, 79, 74] },
     { bass: 38, keys: [60, 64, 65, 69, 72], melody: [77, 76, 72, 69] },
@@ -22,7 +31,7 @@ const TRACKS: readonly Track[] = [
     { bass: 38, keys: [60, 64, 65, 69, 72], melody: [72, 76, 77, 69] },
     { bass: 43, keys: [59, 62, 65, 69, 76], melody: [71, 74, 76, 69] },
   ] },
-  { id: "rainy-window", name: "Rainy Window", mood: "雨窗慢拍", bpm: 68, style: "rain", chords: [
+  { id: "rainy-window", name: "Rainy Window", mood: "雨窗慢拍", moodEn: "Rainy-day beats", bpm: 68, style: "rain", chords: [
     { bass: 38, keys: [57, 60, 64, 65, 69], melody: [72, 76, 69, 65] },
     { bass: 43, keys: [58, 62, 65, 69, 72], melody: [74, 69, 77, 72] },
     { bass: 48, keys: [58, 62, 64, 67, 72], melody: [76, 74, 72, 67] },
@@ -32,7 +41,7 @@ const TRACKS: readonly Track[] = [
     { bass: 45, keys: [55, 59, 60, 64, 67], melody: [72, 71, 67, 76] },
     { bass: 38, keys: [57, 60, 64, 65, 69], melody: [69, 72, 76, 72] },
   ] },
-  { id: "bossa-afternoon", name: "Bossa Afternoon", mood: "午後巴薩", bpm: 94, style: "bossa", chords: [
+  { id: "bossa-afternoon", name: "Bossa Afternoon", mood: "午後巴薩", moodEn: "Afternoon bossa", bpm: 94, style: "bossa", chords: [
     { bass: 41, keys: [57, 60, 64, 67, 72], melody: [72, 76, 79, 76] },
     { bass: 43, keys: [58, 62, 65, 69, 72], melody: [74, 77, 81, 77] },
     { bass: 48, keys: [58, 62, 64, 67, 72], melody: [76, 79, 74, 72] },
@@ -42,7 +51,7 @@ const TRACKS: readonly Track[] = [
     { bass: 48, keys: [58, 62, 64, 67, 72], melody: [76, 79, 74, 72] },
     { bass: 41, keys: [57, 60, 64, 67, 72], melody: [72, 76, 79, 84] },
   ] },
-  { id: "midnight-waltz", name: "Midnight Waltz", mood: "夜色圓舞曲", bpm: 72, style: "waltz", chords: [
+  { id: "midnight-waltz", name: "Midnight Waltz", mood: "夜色圓舞曲", moodEn: "Midnight waltz", bpm: 72, style: "waltz", chords: [
     { bass: 39, keys: [58, 62, 63, 67, 70], melody: [75, 79, 82, 79] },
     { bass: 46, keys: [57, 60, 62, 65, 69], melody: [74, 77, 81, 77] },
     { bass: 43, keys: [58, 62, 65, 69, 72], melody: [77, 74, 72, 69] },
@@ -119,7 +128,7 @@ function playBrush(ctx: AudioContext, destination: AudioNode, buffer: AudioBuffe
   source.onended = () => { source.disconnect(); filter.disconnect(); gain.disconnect(); };
 }
 
-function arrange(ctx: AudioContext, master: GainNode, track: Track): () => void {
+function arrange(ctx: AudioContext, master: GainNode, track: SynthTrack): () => void {
   const eighth = 30 / track.bpm;
   const stepsPerBar = track.style === "waltz" ? 6 : 8;
   const startedAt = ctx.currentTime;
@@ -214,12 +223,46 @@ function arrange(ctx: AudioContext, master: GainNode, track: Track): () => void 
   };
 }
 
+
+type Playback = { stop: () => void; pause: () => void; resume: () => Promise<void> };
+
+function playFile(ctx: AudioContext, master: GainNode, track: FileTrack): Playback {
+  const element = new Audio(track.src);
+  element.loop = true;
+  element.preload = "auto";
+  const source = ctx.createMediaElementSource(element);
+  const trim = ctx.createGain();
+  const now = ctx.currentTime;
+  trim.gain.setValueAtTime(0.0001, now);
+  trim.gain.linearRampToValueAtTime(FILE_TRIM, now + 0.6);
+  source.connect(trim);
+  trim.connect(master);
+  void element.play().catch(() => {});
+  return {
+    stop: () => {
+      const at = ctx.currentTime;
+      trim.gain.cancelScheduledValues(at);
+      trim.gain.setValueAtTime(trim.gain.value, at);
+      trim.gain.linearRampToValueAtTime(0.0001, at + 0.3);
+      window.setTimeout(() => { element.pause(); element.removeAttribute("src"); element.load(); source.disconnect(); trim.disconnect(); }, 350);
+    },
+    pause: () => element.pause(),
+    resume: () => element.play(),
+  };
+}
+
+function startTrack(ctx: AudioContext, master: GainNode, track: Track): Playback {
+  if ("src" in track) return playFile(ctx, master, track);
+  const stop = arrange(ctx, master, track);
+  return { stop, pause: () => {}, resume: async () => {} };
+}
+
 export function AmbientAudio() {
   const { t, language } = useLocale();
   const rootRef = useRef<HTMLDivElement | null>(null);
   const ctxRef = useRef<AudioContext | null>(null);
   const masterRef = useRef<GainNode | null>(null);
-  const stopRef = useRef<() => void>(() => {});
+  const playbackRef = useRef<Playback>({ stop: () => {}, pause: () => {}, resume: async () => {} });
   const changingRef = useRef(false);
   const [playing, setPlaying] = useState(false);
   const [panelOpen, setPanelOpen] = useState(false);
@@ -234,7 +277,7 @@ export function AmbientAudio() {
   });
   const lastNonZeroVolumeRef = useRef(volume > 0 ? volume : 0.9);
 
-  useEffect(() => () => { stopRef.current(); void ctxRef.current?.close(); }, []);
+  useEffect(() => () => { playbackRef.current.stop(); void ctxRef.current?.close(); }, []);
   useEffect(() => {
     if (!panelOpen) return;
     const closeOnOutsideClick = (event: PointerEvent) => {
@@ -261,11 +304,13 @@ export function AmbientAudio() {
       if (ctxRef.current) {
         const ctx = ctxRef.current;
         if (playing) {
+          playbackRef.current.pause();
           await ctx.suspend();
           setPlaying(false);
         } else {
           await ctx.resume();
           if (ctx.state !== "running") throw new Error(t("音訊尚未啟用，請再按一次播放。", "Audio could not start. Please press play again."));
+          await playbackRef.current.resume();
           setPlaying(true);
         }
         return;
@@ -283,7 +328,7 @@ export function AmbientAudio() {
       const master = ctx.createGain();
       master.gain.value = MASTER_LEVEL * volume;
       master.connect(compressor);
-      stopRef.current = arrange(ctx, master, TRACKS[trackIndexRef.current]);
+      playbackRef.current = startTrack(ctx, master, TRACKS[trackIndexRef.current]);
       ctxRef.current = ctx;
       masterRef.current = master;
       pendingContext = null;
@@ -308,8 +353,8 @@ export function AmbientAudio() {
     const ctx = ctxRef.current;
     const master = masterRef.current;
     if (ctx && master) {
-      stopRef.current();
-      stopRef.current = arrange(ctx, master, TRACKS[index]);
+      playbackRef.current.stop();
+      playbackRef.current = startTrack(ctx, master, TRACKS[index]);
     }
     if (!playing) void toggle();
   };
@@ -330,7 +375,7 @@ export function AmbientAudio() {
       {panelOpen && <section id="cafe-audio-panel" className="cafe-audio-panel" aria-label={t("音樂與音量設定", "Music and volume settings")}>
         <div className="cafe-audio-heading">
           <span className="cafe-audio-art" aria-hidden="true"><Music2 size={20} /></span>
-          <div><small>HPC LAB RADIO</small><strong>{selectedTrack.name}</strong><span>{language === "en" ? ["Soft jazz", "Rainy-day beats", "Afternoon bossa", "Midnight waltz"][trackIndex] : selectedTrack.mood} · {t("無人聲", "Instrumental")}</span></div>
+          <div><small>HPC LAB RADIO</small><strong>{selectedTrack.name}</strong><span>{language === "en" ? selectedTrack.moodEn : selectedTrack.mood} · {t("無人聲", "Instrumental")}</span></div>
           <button type="button" className="cafe-audio-close" onClick={() => setPanelOpen(false)} aria-label={t("關閉音樂設定", "Close music settings")}><X size={18} /></button>
         </div>
         <button type="button" className="cafe-audio-play" onClick={toggle} disabled={busy} aria-label={playing ? t("暫停背景音樂", "Pause background music") : t("播放背景音樂", "Play background music")}>
@@ -340,7 +385,7 @@ export function AmbientAudio() {
         <div className="cafe-audio-track-label">{t("選擇曲目", "Choose a track")}</div>
         <div className="cafe-audio-tracks" aria-label={t("選擇背景音樂", "Choose background music")}>
           {TRACKS.map((track, index) => <button key={track.id} type="button" className="cafe-audio-track" aria-pressed={index === trackIndex} onClick={() => selectTrack(index)}>
-            <strong>{track.name}</strong><small>{language === "en" ? ["Soft jazz", "Rainy-day beats", "Afternoon bossa", "Midnight waltz"][index] : track.mood}</small>
+            <strong>{track.name}</strong><small>{language === "en" ? track.moodEn : track.mood}</small>
           </button>)}
         </div>
         <div className="cafe-audio-volume-row">
