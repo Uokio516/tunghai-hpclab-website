@@ -621,3 +621,7 @@
 .fleet-card-meters>.fleet-card-load[data-kind=cpu] { grid-column:1;grid-row:1 }
 .fleet-card-meters>.fleet-card-load:first-child { grid-column:2;grid-row:1 }
 .fleet-card-meters>.fleet-card-load[data-kind=mem] { grid-column:2;grid-row:2 }
+/* AI mini PC: power LED on, blinks while computing */
+.fleet-icon[data-kind=minipc] .fi-led { opacity:.85; fill:#5fd39a }
+.fleet-icon[data-kind=minipc][data-busy=true] .fi-led { animation:fleet-blink 1.2s steps(2) infinite }
+@media (prefers-reduced-motion:reduce){ .fleet-icon[data-kind=minipc] .fi-led { animation:none } }

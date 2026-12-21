@@ -4,7 +4,7 @@ import { useId, type CSSProperties } from "react";
 // Stroke uses currentColor; details marked .fi-accent take the brand colour.
 // Fans (.fi-fan) spin while the card's GPUs are computing.
 
-export type FleetKind = "triple" | "dual" | "datacenter" | "laptop" | "spark" | "jetson" | "server" | "vm";
+export type FleetKind = "triple" | "dual" | "datacenter" | "laptop" | "spark" | "jetson" | "minipc" | "server" | "vm";
 
 export function fleetKind(models: string[], virtual: boolean): FleetKind {
   if (virtual) return "vm";
@@ -12,6 +12,8 @@ export function fleetKind(models: string[], virtual: boolean): FleetKind {
   if (!m) return "server";
   if (/GB10|DGX\s*Spark/i.test(m)) return "spark";
   if (/Thor|Orin|Jetson|Xavier/i.test(m)) return "jetson";
+  // AMD APU boxes (e.g. ASRock AI BOX with Radeon 8060S / Ryzen AI Max).
+  if (/Radeon\s*8\d{2}0S|Radeon\s*8[89]0M|Ryzen\s*AI/i.test(m)) return "minipc";
   if (/A100|H100|H200|B200|V100|L40|A40|A30|A10\b|T4\b/i.test(m)) return "datacenter";
   if (/Laptop|Mobile|Max-Q/i.test(m)) return "laptop";
   if (/[3-5]090|[45]080|Titan/i.test(m)) return "triple";
@@ -113,6 +115,20 @@ function Jetson() {
   </>;
 }
 
+// Compact AI mini PC: a small cube with a front intake fan and vent slots.
+function MiniPc() {
+  return <>
+    <path className="fi-body" d="M24 18l10-8h38l-10 8z" />
+    <path className="fi-body" d="M62 18l10-8v36l-10 8z" />
+    <rect className="fi-body" x="24" y="18" width="38" height="36" rx="2.5" />
+    <Fan cx={43} cy={33} r={10} />
+    <path d="M29 49h4M35 49h4M41 49h4" />
+    <circle className="fi-led" cx="56" cy="49" r="1.3" stroke="none" />
+    <path className="fi-accent" d="M27 22h32" />
+    <path d="M66 20v22M69 18v22" />
+  </>;
+}
+
 function Rack() {
   return <>
     {[12, 30].map(y => <g key={y}>
@@ -151,7 +167,7 @@ export function FleetIcon({ kind, count, load, seed = "" }: { kind: FleetKind; c
     data-anim={kind === "spark" || kind === "laptop" ? animMode(kind, load, seed) : undefined} aria-hidden="true">
     <svg viewBox="0 0 96 64" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
       {kind === "triple" ? <Card fans={3} /> : kind === "dual" ? <Card fans={2} /> : kind === "datacenter" ? <Datacenter />
-        : kind === "laptop" ? <Laptop /> : kind === "spark" ? <Spark /> : kind === "jetson" ? <Jetson />
+        : kind === "laptop" ? <Laptop /> : kind === "spark" ? <Spark /> : kind === "jetson" ? <Jetson /> : kind === "minipc" ? <MiniPc />
         : kind === "vm" ? <Vm /> : <Rack />}
     </svg>
     {count > 1 && <em>×{count}</em>}
