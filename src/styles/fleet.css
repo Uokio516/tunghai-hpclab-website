@@ -625,3 +625,26 @@
 .fleet-icon[data-kind=minipc] .fi-led { opacity:.85; fill:#5fd39a }
 .fleet-icon[data-kind=minipc][data-busy=true] .fi-led { animation:fleet-blink 1.2s steps(2) infinite }
 @media (prefers-reduced-motion:reduce){ .fleet-icon[data-kind=minipc] .fi-led { animation:none } }
+/* Animations for the remaining kinds. Still when idle; alive while computing; heat rises when hot. */
+.fleet-icon:not([data-anim])[data-hot=true] .fi-heat { animation:fleet-rise 2.2s ease-out infinite;animation-delay:calc(var(--i) * .55s) }
+/* Datacenter card: a shimmer travels along the heatsink fins, the status window glows */
+.fleet-icon[data-kind=datacenter][data-busy=true] .fi-fin { animation:fleet-fin 1.6s ease-in-out infinite;animation-delay:calc(var(--i) * 70ms) }
+.fleet-icon[data-kind=datacenter][data-hot=true] .fi-fin { animation-duration:.9s }
+.fleet-icon[data-kind=datacenter][data-busy=true] .fi-core { animation:fleet-breathe 1.6s ease-in-out infinite }
+@keyframes fleet-fin { 0%,100% { stroke:currentColor } 40% { stroke:color-mix(in srgb,var(--brand-light) 80%,var(--text)) } }
+/* Jetson: power LED on, blinking while computing */
+.fleet-icon[data-kind=jetson] .fi-led { opacity:.85;fill:#5fd39a }
+.fleet-icon[data-kind=jetson][data-busy=true] .fi-led { animation:fleet-blink 1.2s steps(2) infinite }
+/* Server: drive bays flicker like disk activity, activity LEDs blink */
+.fleet-icon[data-kind=server] .fi-act { fill:#5fd39a;stroke:none;opacity:.8 }
+.fleet-icon[data-kind=server][data-busy=true] .fi-bay { animation:fleet-bay var(--d) steps(2) infinite;animation-delay:var(--t) }
+.fleet-icon[data-kind=server][data-busy=true] .fi-act { animation:fleet-blink .8s steps(2) infinite;animation-delay:var(--t) }
+@keyframes fleet-bay { 50% { stroke:color-mix(in srgb,var(--brand-light) 85%,var(--text)) } }
+/* VM: the cube floats, data flows between the windows, title-bar dots pulse in turn */
+.fleet-icon[data-kind=vm] .fi-cube { transform-box:view-box }
+.fleet-icon[data-kind=vm] .fi-dot { fill:currentColor;opacity:.5 }
+.fleet-icon[data-kind=vm][data-busy=true] .fi-cube { animation:fleet-float 2.6s ease-in-out infinite }
+.fleet-icon[data-kind=vm][data-busy=true] .fi-trace { opacity:.9;animation:fleet-flow .9s linear infinite }
+.fleet-icon[data-kind=vm][data-busy=true] .fi-dot { fill:color-mix(in srgb,var(--brand-light) 80%,var(--text));animation:fleet-wave 1.5s ease-in-out infinite;animation-delay:calc(var(--i) * .25s) }
+@keyframes fleet-float { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-2px) } }
+@media (prefers-reduced-motion:reduce) { .fleet-icon:not([data-anim]) * { animation:none!important } .fleet-icon:not([data-anim]) .fi-heat { opacity:0!important } }

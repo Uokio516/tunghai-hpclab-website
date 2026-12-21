@@ -33,6 +33,11 @@ function Fan({ cx, cy, r }: { cx: number; cy: number; r: number }) {
 }
 
 // Desktop graphics card: shroud, fans, I/O bracket, PCIe fingers.
+// Heat wisps above an icon, shown only when its GPUs run hot (see fleet.css).
+function Heat({ xs, y }: { xs: number[]; y: number }) {
+  return <>{xs.map((x, i) => <path key={x} className="fi-heat" style={{ "--i": i } as CSSProperties} d={`M${x} ${y}c-2 -3 2 -5 0 -8`} />)}</>;
+}
+
 function Card({ fans }: { fans: 2 | 3 }) {
   const r = fans === 3 ? 10.5 : 13;
   const xs = fans === 3 ? [28, 52, 76] : [34, 66];
@@ -42,6 +47,7 @@ function Card({ fans }: { fans: 2 | 3 }) {
     <path className="fi-accent" d="M18 14h30" />
     <path d="M30 48v5h38v-5M36 53v-3M42 53v-3M48 53v-3M54 53v-3M60 53v-3" />
     {xs.map(x => <Fan key={x} cx={x} cy={31} r={r} />)}
+    <Heat xs={[32, 46, 60, 74]} y={11} />
   </>;
 }
 
@@ -49,9 +55,11 @@ function Datacenter() {
   return <>
     <path d="M6 12v40M6 12h4M6 52h4" />
     <rect className="fi-body" x="10" y="16" width="80" height="30" rx="3" />
-    {Array.from({ length: 13 }, (_, i) => <path key={i} d={`M${20 + i * 4.5} 21v20`} />)}
+    {Array.from({ length: 13 }, (_, i) => <path key={i} className="fi-fin" style={{ "--i": i } as CSSProperties} d={`M${20 + i * 4.5} 21v20`} />)}
     <rect className="fi-accent" x="76" y="23" width="9" height="16" rx="1.5" />
+    <rect className="fi-core" x="78.5" y="26" width="4" height="10" rx="1" stroke="none" />
     <path d="M26 46v6h40v-6" />
+    <Heat xs={[30, 44, 58, 72]} y={13} />
   </>;
 }
 
@@ -112,6 +120,8 @@ function Jetson() {
     {Array.from({ length: 9 }, (_, i) => <path key={i} d={`M${24 + i * 6} 18v4`} />)}
     <Fan cx={48} cy={30} r={8.5} />
     <path className="fi-accent" d="M22 40h52" />
+    <circle className="fi-led" cx="80" cy="46" r="1.3" stroke="none" />
+    <Heat xs={[36, 48, 60]} y={13} />
   </>;
 }
 
@@ -126,6 +136,7 @@ function MiniPc() {
     <circle className="fi-led" cx="56" cy="49" r="1.3" stroke="none" />
     <path className="fi-accent" d="M27 22h32" />
     <path d="M66 20v22M69 18v22" />
+    <Heat xs={[40, 52, 64]} y={7} />
   </>;
 }
 
@@ -133,10 +144,11 @@ function Rack() {
   return <>
     {[12, 30].map(y => <g key={y}>
       <rect className="fi-body" x="10" y={y} width="76" height="15" rx="2" />
-      <path d={`M48 ${y + 4}v7M54 ${y + 4}v7M60 ${y + 4}v7M66 ${y + 4}v7M72 ${y + 4}v7`} />
+      {[48, 54, 60, 66, 72].map((x, i) => <path key={x} className="fi-bay" style={{ "--d": `${(0.5 + rand(x + y) * 0.9).toFixed(2)}s`, "--t": `${(-rand(x * y) * 1.2).toFixed(2)}s` } as CSSProperties} d={`M${x} ${y + 4}v7`} />)}
       <circle className="fi-accent-fill" cx="18" cy={y + 7.5} r="1.6" />
-      <circle cx="24" cy={y + 7.5} r="1.6" />
+      <circle className="fi-act" style={{ "--t": `${y === 12 ? 0 : -0.4}s` } as CSSProperties} cx="24" cy={y + 7.5} r="1.6" />
     </g>)}
+    <Heat xs={[36, 50, 64]} y={9} />
     <path d="M14 45v6M82 45v6" />
   </>;
 }
@@ -147,7 +159,9 @@ function Vm() {
     <path d="M30 15h54" />
     <rect className="fi-body" x="12" y="20" width="54" height="34" rx="3" />
     <path d="M12 27h54" />
-    <path className="fi-accent" d="M39 33l9 5v10l-9 5-9-5V38zM30 38l9 5 9-5M39 43v10" />
+    <g className="fi-cube"><path className="fi-accent" d="M39 33l9 5v10l-9 5-9-5V38zM30 38l9 5 9-5M39 43v10" /></g>
+    <path className="fi-trace" d="M66 36h6M66 44h10v-2" />
+    {[0, 1, 2].map(i => <circle key={i} className="fi-dot" style={{ "--i": i } as CSSProperties} cx={72 + i * 4} cy="11.5" r="1" stroke="none" />)}
   </>;
 }
 
