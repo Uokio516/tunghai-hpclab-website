@@ -237,8 +237,8 @@ html {
 }
 
 /* Monitoring command center ------------------------------------------------ */
-.monitor-page { color:var(--text); background:var(--bg); }
-.monitor-grid { position:fixed; inset:0; pointer-events:none; opacity:.16; background-image:linear-gradient(rgba(201,184,160,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(201,184,160,.08) 1px,transparent 1px); background-size:46px 46px; mask-image:linear-gradient(to bottom,#000,transparent 80%); }
+.monitor-page { color:var(--text); background:transparent; }
+.monitor-grid { display:none; position:fixed; inset:0; pointer-events:none; opacity:.16; background-image:linear-gradient(rgba(201,184,160,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(201,184,160,.08) 1px,transparent 1px); background-size:46px 46px; mask-image:linear-gradient(to bottom,#000,transparent 80%); }
 .monitor-glow { position:fixed; width:36rem;height:36rem;border-radius:50%;filter:blur(110px);pointer-events:none;opacity:.13; }
 .monitor-glow-a{right:-12rem;top:5rem;background:#a78b71}.monitor-glow-b{left:-18rem;top:45vh;background:#315a68}
 .monitor-nav { border-bottom:1px solid rgba(255,255,255,.08);background:rgba(7,9,12,.82);backdrop-filter:blur(18px); }
@@ -284,9 +284,18 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  background-image: radial-gradient(circle, rgba(var(--dot-color), var(--dot-opacity)) 1px, transparent 1px);
-  background-size: 32px 32px;
 }
+
+/* Site backdrop: a faint dot grid on every page; dots near the pointer light up gold.
+   --spot-x/--spot-y are set from main.tsx. Pages keep a transparent base so it shows through. */
+body::before,body::after { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background-size:28px 28px; }
+body::before { background-image:radial-gradient(circle, color-mix(in srgb,var(--text) 14%,transparent) 1px, transparent 1.2px); }
+body::after {
+  background-image:radial-gradient(circle, var(--brand-light) 1.3px, transparent 1.6px);
+  -webkit-mask:radial-gradient(260px circle at var(--spot-x,-999px) var(--spot-y,-999px), #000 0%, rgba(0,0,0,.35) 45%, transparent 75%);
+  mask:radial-gradient(260px circle at var(--spot-x,-999px) var(--spot-y,-999px), #000 0%, rgba(0,0,0,.35) 45%, transparent 75%);
+}
+@media (pointer: coarse) { body::after { display:none; } }
 
 /* Immersive experience layer ------------------------------------------------ */
 .route-stage { min-height: 100vh; }
