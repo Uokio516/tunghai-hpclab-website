@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# cc3 has two NICs on the same L2 (enp1s0 192.0.2.21, enp2s0 192.0.2.66). With the
+# cc3 has two NICs on the same L2 (enp1s0 192.0.2.20, enp2s0 192.0.2.66). With the
 # default arp_ignore=0 either NIC answers ARP for either address, so the router sometimes
-# delivers replies for 192.0.2.21 to enp2s0. OpenStack's per-port conntrack then drops
+# delivers replies for 192.0.2.20 to enp2s0. OpenStack's per-port conntrack then drops
 # the rest of the TCP flow: ping works, the handshake works, HTTP never arrives. This is
 # what kept breaking the gpu-5090 relay (2026-10-29). Only reduces ARP replies; no proxy ARP.
 set -euo pipefail
@@ -11,13 +11,13 @@ net.ipv4.conf.all.arp_announce = 2
 CONF
 sysctl -p /etc/sysctl.d/90-hpclab-arp.conf
 for i in enp1s0 enp2s0; do sysctl -w net.ipv4.conf.$i.arp_ignore=1 net.ipv4.conf.$i.arp_announce=2; done
-# Refresh the router's entry for 192.0.2.21 from the right NIC.
+# Refresh the router's entry for 192.0.2.20 from the right NIC.
 # arping is not installed on cc3, and until the router hears a gratuitous ARP it keeps the
 # stale enp2s0 MAC, so the sysctl alone did not fix it (2026-10-29). Announce our own
 # address/MAC only.
 python3 - <<'PY'
 import socket, struct, time
-IF = "enp1s0"; IP = socket.inet_aton("192.0.2.21")
+IF = "enp1s0"; IP = socket.inet_aton("192.0.2.20")
 mac = bytes.fromhex(open(f"/sys/class/net/{IF}/address").read().strip().replace(":", ""))
 s = socket.socket(socket.AF_PACKET, socket.SOCK_RAW); s.bind((IF, 0))
 bc = b"\xff" * 6

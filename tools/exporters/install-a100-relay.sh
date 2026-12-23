@@ -23,7 +23,7 @@ Requires=hpclab-exporter-access.service
 [Service]
 Type=simple
 User=hpclab_exporter
-ExecStart=/usr/bin/python3 -B /opt/hpclab-exporters/relay_metrics.py --listen 192.0.2.21 --source 192.0.2.74 --kind $2 --listen-port $3 --source-port $4
+ExecStart=/usr/bin/python3 -B /opt/hpclab-exporters/relay_metrics.py --listen 192.0.2.20 --source 192.0.2.74 --kind $2 --listen-port $3 --source-port $4
 Restart=on-failure
 RestartSec=5
 NoNewPrivileges=true
@@ -43,4 +43,4 @@ systemctl restart hpclab-exporter-access
 systemctl enable --now hpclab-a100-node-relay hpclab-a100-gpu-relay
 sleep 2
 systemctl is-active hpclab-a100-node-relay hpclab-a100-gpu-relay
-for p in 9302 9303; do echo "$p $(curl --noproxy '*' -s -m 8 -o /dev/null -w '%{http_code}' http://192.0.2.21:$p/metrics)"; done
+for p in 9302 9303; do echo "$p $(curl --noproxy '*' -s -m 8 -o /dev/null -w '%{http_code}' http://192.0.2.20:$p/metrics)"; done

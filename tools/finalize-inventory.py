@@ -31,14 +31,14 @@ CLUSTER_TYPES = {"Server"}
 # Machines the lab confirmed are still on site even though the probe gets no answer
 # (e.g. firewalled). They are shown and counted like reachable ones.
 CONFIRMED_PRESENT = {
-    "192.0.2.26",   # RTX 5090 hpc-5090; confirmed by member 2026-10-29
-    "192.0.2.24",      # gpu-cluster node gpu-3060
+    "192.0.2.25",   # RTX 5090 hpc-5090; confirmed by member 2026-10-29
+    "192.0.2.23",      # gpu-cluster node gpu-3060
     "192.0.2.50",      # gpu-cluster node gpu-5090; the probe host cannot route 192.0.2.76/24
 }
 # Machines that moved to a new address keep their ID, because pushed telemetry
 # and the history database are keyed by it. New address -> ID.
 ID_ALIASES = {
-    "192.0.2.43": "inv-25",   # Privnurse RTX 4090 laptop, was 192.0.2.6
+    "192.0.2.43": "inv-25",   # Privnurse RTX 4090 laptop, was 192.0.2.5
     "192.0.2.49": "inv-57",   # asset 3140104-07-311 (amd, RTX 3060), was 192.0.2.77
 }
 # Machines the lab has taken off the page for good, whatever the probe says.

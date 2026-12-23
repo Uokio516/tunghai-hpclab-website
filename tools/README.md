@@ -18,7 +18,7 @@ kubectl get nodes -o json ──▶ tools/data/gpu-cluster-nodes.json
 ```bash
 python tools/build-inventory.py "C:/Users/PKH/Downloads/HPC Device List.xlsx"
 python tools/probe-inventory.py        # ICMP + TCP，只讀不登入
-ssh -i ~/.ssh/lab-admin-key ubuntu@192.0.2.21 \
+ssh -i ~/.ssh/lab-admin-key ubuntu@192.0.2.20 \
   'sudo -n /var/lib/rancher/rke2/bin/kubectl --kubeconfig /etc/rancher/rke2/rke2.yaml get nodes -o json' \
   > tools/data/gpu-cluster-nodes.json
 python tools/finalize-inventory.py

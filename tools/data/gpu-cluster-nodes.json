@@ -6,7 +6,7 @@
             "kind": "Node",
             "metadata": {
                 "annotations": {
-                    "alpha.kubernetes.io/provided-node-ip": "192.0.2.24",
+                    "alpha.kubernetes.io/provided-node-ip": "192.0.2.23",
                     "cluster.x-k8s.io/cluster-name": "gpu-cluster",
                     "cluster.x-k8s.io/cluster-namespace": "fleet-default",
                     "cluster.x-k8s.io/labels-from-machine": "",
@@ -15,11 +15,11 @@
                     "management.cattle.io/pod-requests": "{\"cpu\":\"355m\",\"memory\":\"282Mi\",\"pods\":\"5\"}",
                     "nfd.node.kubernetes.io/feature-labels": "cpu-cpuid.ADX,cpu-cpuid.AESNI,cpu-cpuid.AMXFP8,cpu-cpuid.AVX,cpu-cpuid.AVX2,cpu-cpuid.AVX512BF16,cpu-cpuid.AVX512BITALG,cpu-cpuid.AVX512BW,cpu-cpuid.AVX512CD,cpu-cpuid.AVX512DQ,cpu-cpuid.AVX512F,cpu-cpuid.AVX512IFMA,cpu-cpuid.AVX512VBMI,cpu-cpuid.AVX512VBMI2,cpu-cpuid.AVX512VL,cpu-cpuid.AVX512VNNI,cpu-cpuid.AVX512VPOPCNTDQ,cpu-cpuid.CETSS,cpu-cpuid.CLZERO,cpu-cpuid.CMPXCHG8,cpu-cpuid.CPBOOST,cpu-cpuid.CPPC,cpu-cpuid.EFER_LMSLE_UNS,cpu-cpuid.FLUSH_L1D,cpu-cpuid.FMA3,cpu-cpuid.FP256,cpu-cpuid.FSRM,cpu-cpuid.FXSR,cpu-cpuid.FXSROPT,cpu-cpuid.GFNI,cpu-cpuid.IBPB,cpu-cpuid.IBRS,cpu-cpuid.IBRS_PREFERRED,cpu-cpuid.IBRS_PROVIDES_SMP,cpu-cpuid.IBS,cpu-cpuid.IBSBRNTRGT,cpu-cpuid.IBSFETCHSAM,cpu-cpuid.IBSFFV,cpu-cpuid.IBSOPCNT,cpu-cpuid.IBSOPCNTEXT,cpu-cpuid.IBSOPSAM,cpu-cpuid.IBSRDWROPCNT,cpu-cpuid.IBSRIPINVALIDCHK,cpu-cpuid.IBS_FETCH_CTLX,cpu-cpuid.IBS_OPFUSE,cpu-cpuid.IBS_ZEN4,cpu-cpuid.INT_WBINVD,cpu-cpuid.LAHF,cpu-cpuid.LBRVIRT,cpu-cpuid.MCAOVERFLOW,cpu-cpuid.MOVBE,cpu-cpuid.MOVU,cpu-cpuid.MSRIRC,cpu-cpuid.NRIPS,cpu-cpuid.OSXSAVE,cpu-cpuid.PSFD,cpu-cpuid.RDPRU,cpu-cpuid.SHA,cpu-cpuid.SME,cpu-cpuid.SPEC_CTRL_SSBD,cpu-cpuid.SSE4A,cpu-cpuid.STIBP,cpu-cpuid.STIBP_ALWAYSON,cpu-cpuid.SUCCOR,cpu-cpuid.SVM,cpu-cpuid.SVMDA,cpu-cpuid.SVMFBASID,cpu-cpuid.SVML,cpu-cpuid.SVMNP,cpu-cpuid.SVMPF,cpu-cpuid.SVMPFT,cpu-cpuid.SYSCALL,cpu-cpuid.SYSEE,cpu-cpuid.TOPEXT,cpu-cpuid.TSCRATEMSR,cpu-cpuid.VAES,cpu-cpuid.VMCBCLEAN,cpu-cpuid.VPCLMULQDQ,cpu-cpuid.WBNOINVD,cpu-cpuid.X87,cpu-cpuid.XGETBV1,cpu-cpuid.XSAVE,cpu-cpuid.XSAVEC,cpu-cpuid.XSAVEOPT,cpu-cpuid.XSAVES,cpu-hardware_multithreading,cpu-model.family,cpu-model.id,cpu-model.vendor_id,kernel-config.NO_HZ,kernel-config.NO_HZ_FULL,kernel-version.full,kernel-version.major,kernel-version.minor,kernel-version.revision,pci-1002.present,pci-10de.present,pci-14c3.present,pci-8086.present,storage-nonrotationaldisk,system-os_release.ID,system-os_release.VERSION_ID,system-os_release.VERSION_ID.major,system-os_release.VERSION_ID.minor,usb-ef_0489_e0e2.present,usb-ef_0b05_1a52.present,usb-ff_0b05_19af.present",
                     "node.alpha.kubernetes.io/ttl": "0",
-                    "projectcalico.org/IPv4Address": "192.0.2.24/24",
+                    "projectcalico.org/IPv4Address": "192.0.2.23/24",
                     "projectcalico.org/IPv4VXLANTunnelAddr": "192.0.2.56",
                     "rke2.io/hostname": "gpu-3060",
-                    "rke2.io/internal-ip": "192.0.2.24",
-                    "rke2.io/node-args": "[\"agent\",\"--node-ip\",\"192.0.2.24\",\"--node-label\",\"cattle.io/os=linux\",\"--node-label\",\"rke.cattle.io/machine=9a3a07d1-d4d0-4c10-8943-78f86691c7d8\",\"--node-name\",\"gpu-3060\",\"--private-registry\",\"/etc/rancher/rke2/registries.yaml\",\"--protect-kernel-defaults\",\"false\",\"--server\",\"https://192.0.2.19:9345\",\"--token\",\"********\"]",
+                    "rke2.io/internal-ip": "192.0.2.23",
+                    "rke2.io/node-args": "[\"agent\",\"--node-ip\",\"192.0.2.23\",\"--node-label\",\"cattle.io/os=linux\",\"--node-label\",\"rke.cattle.io/machine=9a3a07d1-d4d0-4c10-8943-78f86691c7d8\",\"--node-name\",\"gpu-3060\",\"--private-registry\",\"/etc/rancher/rke2/registries.yaml\",\"--protect-kernel-defaults\",\"false\",\"--server\",\"https://192.0.2.18:9345\",\"--token\",\"********\"]",
                     "rke2.io/node-config-hash": "CM3X5IVFM2CTWPS6XMIZK45H3NCO3OKIXAHCXPTFJFZFROFQTQBA====",
                     "rke2.io/node-env": "{}",
                     "volumes.kubernetes.io/controller-managed-attach-detach": "true"
@@ -163,7 +163,7 @@
             "status": {
                 "addresses": [
                     {
-                        "address": "192.0.2.24",
+                        "address": "192.0.2.23",
                         "type": "InternalIP"
                     },
                     {
@@ -417,7 +417,7 @@
                     "projectcalico.org/IPv4VXLANTunnelAddr": "192.0.2.58",
                     "rke2.io/hostname": "gpu-5090",
                     "rke2.io/internal-ip": "192.0.2.50",
-                    "rke2.io/node-args": "[\"agent\",\"--node-label\",\"cattle.io/os=linux\",\"--node-label\",\"rke.cattle.io/machine=a172a346-b771-4160-8a32-e7db33e58bce\",\"--private-registry\",\"/etc/rancher/rke2/registries.yaml\",\"--protect-kernel-defaults\",\"false\",\"--server\",\"https://192.0.2.19:9345\",\"--token\",\"********\",\"--node-ip\",\"192.0.2.50\"]",
+                    "rke2.io/node-args": "[\"agent\",\"--node-label\",\"cattle.io/os=linux\",\"--node-label\",\"rke.cattle.io/machine=a172a346-b771-4160-8a32-e7db33e58bce\",\"--private-registry\",\"/etc/rancher/rke2/registries.yaml\",\"--protect-kernel-defaults\",\"false\",\"--server\",\"https://192.0.2.18:9345\",\"--token\",\"********\",\"--node-ip\",\"192.0.2.50\"]",
                     "rke2.io/node-config-hash": "CSYIYTFYDCIHYL6L4SFPBLWSNRBMZT2YYOCBD33BWOPFWQF5JLVA====",
                     "rke2.io/node-env": "{}",
                     "volumes.kubernetes.io/controller-managed-attach-detach": "true"
@@ -781,13 +781,13 @@
             "kind": "Node",
             "metadata": {
                 "annotations": {
-                    "alpha.kubernetes.io/provided-node-ip": "192.0.2.19",
+                    "alpha.kubernetes.io/provided-node-ip": "192.0.2.18",
                     "cluster.x-k8s.io/cluster-name": "gpu-cluster",
                     "cluster.x-k8s.io/cluster-namespace": "fleet-default",
                     "cluster.x-k8s.io/labels-from-machine": "",
                     "cluster.x-k8s.io/machine": "custom-65d759abd2e7",
                     "etcd.rke2.cattle.io/local-snapshots-timestamp": "2026-10-02T00:00:03Z",
-                    "etcd.rke2.cattle.io/node-address": "192.0.2.19",
+                    "etcd.rke2.cattle.io/node-address": "192.0.2.18",
                     "etcd.rke2.cattle.io/node-name": "gpu-cc1-0d6e334d",
                     "management.cattle.io/pod-limits": "{\"cpu\":\"200m\",\"memory\":\"704Mi\"}",
                     "management.cattle.io/pod-requests": "{\"cpu\":\"1330m\",\"memory\":\"2474Mi\",\"pods\":\"24\"}",
@@ -798,8 +798,8 @@
                     "rke2.io/encryption-config-hash": "start-8e728bcf34e9937f4a9f544df13caee90e3c13c6620bf2a2a39a8f1f1470711b",
                     "rke2.io/external-ip": "192.0.2.60",
                     "rke2.io/hostname": "gpu-cc1",
-                    "rke2.io/internal-ip": "192.0.2.19",
-                    "rke2.io/node-args": "[\"server\",\"--agent-token\",\"********\",\"--cni\",\"calico\",\"--disable-kube-proxy\",\"false\",\"--etcd-expose-metrics\",\"false\",\"--kube-controller-manager-arg\",\"cert-dir=/var/lib/rancher/rke2/server/tls/kube-controller-manager\",\"--kube-controller-manager-arg\",\"secure-port=10257\",\"--kube-controller-manager-extra-mount\",\"/var/lib/rancher/rke2/server/tls/kube-controller-manager:/var/lib/rancher/rke2/server/tls/kube-controller-manager\",\"--kube-scheduler-arg\",\"cert-dir=/var/lib/rancher/rke2/server/tls/kube-scheduler\",\"--kube-scheduler-arg\",\"secure-port=10259\",\"--kube-scheduler-extra-mount\",\"/var/lib/rancher/rke2/server/tls/kube-scheduler:/var/lib/rancher/rke2/server/tls/kube-scheduler\",\"--node-external-ip\",\"192.0.2.60\",\"--node-ip\",\"192.0.2.19\",\"--node-label\",\"cattle.io/os=linux\",\"--node-label\",\"rke.cattle.io/machine=e1c83515-cf07-4781-8e01-3874a7f1b637\",\"--node-name\",\"gpu-cc1\",\"--private-registry\",\"/etc/rancher/rke2/registries.yaml\",\"--protect-kernel-defaults\",\"false\",\"--token\",\"********\"]",
+                    "rke2.io/internal-ip": "192.0.2.18",
+                    "rke2.io/node-args": "[\"server\",\"--agent-token\",\"********\",\"--cni\",\"calico\",\"--disable-kube-proxy\",\"false\",\"--etcd-expose-metrics\",\"false\",\"--kube-controller-manager-arg\",\"cert-dir=/var/lib/rancher/rke2/server/tls/kube-controller-manager\",\"--kube-controller-manager-arg\",\"secure-port=10257\",\"--kube-controller-manager-extra-mount\",\"/var/lib/rancher/rke2/server/tls/kube-controller-manager:/var/lib/rancher/rke2/server/tls/kube-controller-manager\",\"--kube-scheduler-arg\",\"cert-dir=/var/lib/rancher/rke2/server/tls/kube-scheduler\",\"--kube-scheduler-arg\",\"secure-port=10259\",\"--kube-scheduler-extra-mount\",\"/var/lib/rancher/rke2/server/tls/kube-scheduler:/var/lib/rancher/rke2/server/tls/kube-scheduler\",\"--node-external-ip\",\"192.0.2.60\",\"--node-ip\",\"192.0.2.18\",\"--node-label\",\"cattle.io/os=linux\",\"--node-label\",\"rke.cattle.io/machine=e1c83515-cf07-4781-8e01-3874a7f1b637\",\"--node-name\",\"gpu-cc1\",\"--private-registry\",\"/etc/rancher/rke2/registries.yaml\",\"--protect-kernel-defaults\",\"false\",\"--token\",\"********\"]",
                     "rke2.io/node-config-hash": "AHHIYM2MGXDG7XUYDDNEXVQ2IJ3QEPSA5LFVNVMSB5GCB5RI4DHQ====",
                     "rke2.io/node-env": "{}",
                     "volumes.kubernetes.io/controller-managed-attach-detach": "true"
@@ -890,7 +890,7 @@
             "status": {
                 "addresses": [
                     {
-                        "address": "192.0.2.19",
+                        "address": "192.0.2.18",
                         "type": "InternalIP"
                     },
                     {
@@ -1220,13 +1220,13 @@
             "kind": "Node",
             "metadata": {
                 "annotations": {
-                    "alpha.kubernetes.io/provided-node-ip": "192.0.2.20",
+                    "alpha.kubernetes.io/provided-node-ip": "192.0.2.19",
                     "cluster.x-k8s.io/cluster-name": "gpu-cluster",
                     "cluster.x-k8s.io/cluster-namespace": "fleet-default",
                     "cluster.x-k8s.io/labels-from-machine": "",
                     "cluster.x-k8s.io/machine": "custom-3b1c98cc4050",
                     "etcd.rke2.cattle.io/local-snapshots-timestamp": "2026-10-02T00:00:04Z",
-                    "etcd.rke2.cattle.io/node-address": "192.0.2.20",
+                    "etcd.rke2.cattle.io/node-address": "192.0.2.19",
                     "etcd.rke2.cattle.io/node-name": "gpu-cc2-d72db7fe",
                     "management.cattle.io/pod-limits": "{\"memory\":\"512Mi\"}",
                     "management.cattle.io/pod-requests": "{\"cpu\":\"1205m\",\"memory\":\"2330Mi\",\"pods\":\"11\"}",
@@ -1237,8 +1237,8 @@
                     "rke2.io/encryption-config-hash": "start-8e728bcf34e9937f4a9f544df13caee90e3c13c6620bf2a2a39a8f1f1470711b",
                     "rke2.io/external-ip": "192.0.2.63",
                     "rke2.io/hostname": "gpu-cc2",
-                    "rke2.io/internal-ip": "192.0.2.20",
-                    "rke2.io/node-args": "[\"server\",\"--agent-token\",\"********\",\"--cni\",\"calico\",\"--disable-kube-proxy\",\"false\",\"--etcd-expose-metrics\",\"false\",\"--kube-controller-manager-arg\",\"cert-dir=/var/lib/rancher/rke2/server/tls/kube-controller-manager\",\"--kube-controller-manager-arg\",\"secure-port=10257\",\"--kube-controller-manager-extra-mount\",\"/var/lib/rancher/rke2/server/tls/kube-controller-manager:/var/lib/rancher/rke2/server/tls/kube-controller-manager\",\"--kube-scheduler-arg\",\"cert-dir=/var/lib/rancher/rke2/server/tls/kube-scheduler\",\"--kube-scheduler-arg\",\"secure-port=10259\",\"--kube-scheduler-extra-mount\",\"/var/lib/rancher/rke2/server/tls/kube-scheduler:/var/lib/rancher/rke2/server/tls/kube-scheduler\",\"--node-external-ip\",\"192.0.2.63\",\"--node-ip\",\"192.0.2.20\",\"--node-label\",\"cattle.io/os=linux\",\"--node-label\",\"rke.cattle.io/machine=2cf7ca3a-0e19-4dc8-9e6f-b73410de79cc\",\"--node-name\",\"gpu-cc2\",\"--private-registry\",\"/etc/rancher/rke2/registries.yaml\",\"--protect-kernel-defaults\",\"false\",\"--server\",\"https://192.0.2.19:9345\",\"--token\",\"********\"]",
+                    "rke2.io/internal-ip": "192.0.2.19",
+                    "rke2.io/node-args": "[\"server\",\"--agent-token\",\"********\",\"--cni\",\"calico\",\"--disable-kube-proxy\",\"false\",\"--etcd-expose-metrics\",\"false\",\"--kube-controller-manager-arg\",\"cert-dir=/var/lib/rancher/rke2/server/tls/kube-controller-manager\",\"--kube-controller-manager-arg\",\"secure-port=10257\",\"--kube-controller-manager-extra-mount\",\"/var/lib/rancher/rke2/server/tls/kube-controller-manager:/var/lib/rancher/rke2/server/tls/kube-controller-manager\",\"--kube-scheduler-arg\",\"cert-dir=/var/lib/rancher/rke2/server/tls/kube-scheduler\",\"--kube-scheduler-arg\",\"secure-port=10259\",\"--kube-scheduler-extra-mount\",\"/var/lib/rancher/rke2/server/tls/kube-scheduler:/var/lib/rancher/rke2/server/tls/kube-scheduler\",\"--node-external-ip\",\"192.0.2.63\",\"--node-ip\",\"192.0.2.19\",\"--node-label\",\"cattle.io/os=linux\",\"--node-label\",\"rke.cattle.io/machine=2cf7ca3a-0e19-4dc8-9e6f-b73410de79cc\",\"--node-name\",\"gpu-cc2\",\"--private-registry\",\"/etc/rancher/rke2/registries.yaml\",\"--protect-kernel-defaults\",\"false\",\"--server\",\"https://192.0.2.18:9345\",\"--token\",\"********\"]",
                     "rke2.io/node-config-hash": "7K4YZYVEWZPJYI76NN3NQFYXQTAESKLCTX2WZDCTMZG2NP3BTLOQ====",
                     "rke2.io/node-env": "{}",
                     "volumes.kubernetes.io/controller-managed-attach-detach": "true"
@@ -1330,7 +1330,7 @@
             "status": {
                 "addresses": [
                     {
-                        "address": "192.0.2.20",
+                        "address": "192.0.2.19",
                         "type": "InternalIP"
                     },
                     {
@@ -1582,13 +1582,13 @@
             "kind": "Node",
             "metadata": {
                 "annotations": {
-                    "alpha.kubernetes.io/provided-node-ip": "192.0.2.21",
+                    "alpha.kubernetes.io/provided-node-ip": "192.0.2.20",
                     "cluster.x-k8s.io/cluster-name": "gpu-cluster",
                     "cluster.x-k8s.io/cluster-namespace": "fleet-default",
                     "cluster.x-k8s.io/labels-from-machine": "",
                     "cluster.x-k8s.io/machine": "custom-cba58e4b7a5b",
                     "etcd.rke2.cattle.io/local-snapshots-timestamp": "2026-10-02T00:00:03Z",
-                    "etcd.rke2.cattle.io/node-address": "192.0.2.21",
+                    "etcd.rke2.cattle.io/node-address": "192.0.2.20",
                     "etcd.rke2.cattle.io/node-name": "gpu-cc3-140cb9e0",
                     "management.cattle.io/pod-limits": "{\"cpu\":\"100m\",\"memory\":\"5760Mi\"}",
                     "management.cattle.io/pod-requests": "{\"cpu\":\"1415m\",\"memory\":\"2714Mi\",\"pods\":\"15\"}",
@@ -1599,8 +1599,8 @@
                     "rke2.io/encryption-config-hash": "start-8e728bcf34e9937f4a9f544df13caee90e3c13c6620bf2a2a39a8f1f1470711b",
                     "rke2.io/external-ip": "192.0.2.66",
                     "rke2.io/hostname": "gpu-cc3",
-                    "rke2.io/internal-ip": "192.0.2.21",
-                    "rke2.io/node-args": "[\"server\",\"--agent-token\",\"********\",\"--cni\",\"calico\",\"--disable-kube-proxy\",\"false\",\"--etcd-expose-metrics\",\"false\",\"--kube-controller-manager-arg\",\"cert-dir=/var/lib/rancher/rke2/server/tls/kube-controller-manager\",\"--kube-controller-manager-arg\",\"secure-port=10257\",\"--kube-controller-manager-extra-mount\",\"/var/lib/rancher/rke2/server/tls/kube-controller-manager:/var/lib/rancher/rke2/server/tls/kube-controller-manager\",\"--kube-scheduler-arg\",\"cert-dir=/var/lib/rancher/rke2/server/tls/kube-scheduler\",\"--kube-scheduler-arg\",\"secure-port=10259\",\"--kube-scheduler-extra-mount\",\"/var/lib/rancher/rke2/server/tls/kube-scheduler:/var/lib/rancher/rke2/server/tls/kube-scheduler\",\"--node-label\",\"cattle.io/os=linux\",\"--node-label\",\"rke.cattle.io/machine=0de397ee-09a9-4e0e-b62f-6a4c693a3813\",\"--private-registry\",\"/etc/rancher/rke2/registries.yaml\",\"--protect-kernel-defaults\",\"false\",\"--server\",\"https://192.0.2.19:9345\",\"--token\",\"********\",\"--node-ip\",\"192.0.2.21\",\"--node-external-ip\",\"192.0.2.66\"]",
+                    "rke2.io/internal-ip": "192.0.2.20",
+                    "rke2.io/node-args": "[\"server\",\"--agent-token\",\"********\",\"--cni\",\"calico\",\"--disable-kube-proxy\",\"false\",\"--etcd-expose-metrics\",\"false\",\"--kube-controller-manager-arg\",\"cert-dir=/var/lib/rancher/rke2/server/tls/kube-controller-manager\",\"--kube-controller-manager-arg\",\"secure-port=10257\",\"--kube-controller-manager-extra-mount\",\"/var/lib/rancher/rke2/server/tls/kube-controller-manager:/var/lib/rancher/rke2/server/tls/kube-controller-manager\",\"--kube-scheduler-arg\",\"cert-dir=/var/lib/rancher/rke2/server/tls/kube-scheduler\",\"--kube-scheduler-arg\",\"secure-port=10259\",\"--kube-scheduler-extra-mount\",\"/var/lib/rancher/rke2/server/tls/kube-scheduler:/var/lib/rancher/rke2/server/tls/kube-scheduler\",\"--node-label\",\"cattle.io/os=linux\",\"--node-label\",\"rke.cattle.io/machine=0de397ee-09a9-4e0e-b62f-6a4c693a3813\",\"--private-registry\",\"/etc/rancher/rke2/registries.yaml\",\"--protect-kernel-defaults\",\"false\",\"--server\",\"https://192.0.2.18:9345\",\"--token\",\"********\",\"--node-ip\",\"192.0.2.20\",\"--node-external-ip\",\"192.0.2.66\"]",
                     "rke2.io/node-config-hash": "YM4PVFESXVHURNGXCBJTNS5YIWDUEOV257NJANOF2W5YQHFDMF5Q====",
                     "rke2.io/node-env": "{}",
                     "volumes.kubernetes.io/controller-managed-attach-detach": "true"
@@ -1695,7 +1695,7 @@
             "status": {
                 "addresses": [
                     {
-                        "address": "192.0.2.21",
+                        "address": "192.0.2.20",
                         "type": "InternalIP"
                     },
                     {
@@ -1918,7 +1918,7 @@
             "kind": "Node",
             "metadata": {
                 "annotations": {
-                    "alpha.kubernetes.io/provided-node-ip": "192.0.2.11",
+                    "alpha.kubernetes.io/provided-node-ip": "192.0.2.10",
                     "cluster.x-k8s.io/cluster-name": "gpu-cluster",
                     "cluster.x-k8s.io/cluster-namespace": "fleet-default",
                     "cluster.x-k8s.io/labels-from-machine": "",
@@ -1927,11 +1927,11 @@
                     "management.cattle.io/pod-requests": "{\"cpu\":\"355m\",\"memory\":\"282Mi\",\"pods\":\"5\"}",
                     "nfd.node.kubernetes.io/feature-labels": "cpu-cpuid.ADX,cpu-cpuid.AESNI,cpu-cpuid.AVX,cpu-cpuid.AVX2,cpu-cpuid.AVX512BW,cpu-cpuid.AVX512CD,cpu-cpuid.AVX512DQ,cpu-cpuid.AVX512F,cpu-cpuid.AVX512VL,cpu-cpuid.CMPXCHG8,cpu-cpuid.FLUSH_L1D,cpu-cpuid.FMA3,cpu-cpuid.FXSR,cpu-cpuid.FXSROPT,cpu-cpuid.HLE,cpu-cpuid.HYPERVISOR,cpu-cpuid.IA32_ARCH_CAP,cpu-cpuid.IBPB,cpu-cpuid.IBRS,cpu-cpuid.LAHF,cpu-cpuid.MD_CLEAR,cpu-cpuid.MOVBE,cpu-cpuid.MPX,cpu-cpuid.OSXSAVE,cpu-cpuid.RTM,cpu-cpuid.SPEC_CTRL_SSBD,cpu-cpuid.STIBP,cpu-cpuid.SYSCALL,cpu-cpuid.SYSEE,cpu-cpuid.VMX,cpu-cpuid.X87,cpu-cpuid.XGETBV1,cpu-cpuid.XSAVE,cpu-cpuid.XSAVEC,cpu-cpuid.XSAVEOPT,cpu-cpuid.XSAVES,cpu-hardware_multithreading,cpu-model.family,cpu-model.id,cpu-model.vendor_id,kernel-config.NO_HZ,kernel-config.NO_HZ_FULL,kernel-version.full,kernel-version.major,kernel-version.minor,kernel-version.revision,pci-10de.present,pci-1af4.present,storage-nonrotationaldisk,system-os_release.ID,system-os_release.VERSION_ID,system-os_release.VERSION_ID.major,system-os_release.VERSION_ID.minor",
                     "node.alpha.kubernetes.io/ttl": "0",
-                    "projectcalico.org/IPv4Address": "192.0.2.11/24",
+                    "projectcalico.org/IPv4Address": "192.0.2.10/24",
                     "projectcalico.org/IPv4VXLANTunnelAddr": "192.0.2.69",
                     "rke2.io/hostname": "gpu-pve3",
-                    "rke2.io/internal-ip": "192.0.2.11",
-                    "rke2.io/node-args": "[\"agent\",\"--node-ip\",\"192.0.2.11\",\"--node-label\",\"cattle.io/os=linux\",\"--node-label\",\"rke.cattle.io/machine=7284f514-f175-43dd-9b93-bff164b04a3f\",\"--node-name\",\"gpu-pve3\",\"--private-registry\",\"/etc/rancher/rke2/registries.yaml\",\"--protect-kernel-defaults\",\"false\",\"--server\",\"https://192.0.2.19:9345\",\"--token\",\"********\"]",
+                    "rke2.io/internal-ip": "192.0.2.10",
+                    "rke2.io/node-args": "[\"agent\",\"--node-ip\",\"192.0.2.10\",\"--node-label\",\"cattle.io/os=linux\",\"--node-label\",\"rke.cattle.io/machine=7284f514-f175-43dd-9b93-bff164b04a3f\",\"--node-name\",\"gpu-pve3\",\"--private-registry\",\"/etc/rancher/rke2/registries.yaml\",\"--protect-kernel-defaults\",\"false\",\"--server\",\"https://192.0.2.18:9345\",\"--token\",\"********\"]",
                     "rke2.io/node-config-hash": "FS32QEVJMPOTH3RCVBGWK5CO4OQEXR5HVMRJ6B66HSX5ZSFUQ27Q====",
                     "rke2.io/node-env": "{}",
                     "volumes.kubernetes.io/controller-managed-attach-detach": "true"
@@ -2021,7 +2021,7 @@
             "status": {
                 "addresses": [
                     {
-                        "address": "192.0.2.11",
+                        "address": "192.0.2.10",
                         "type": "InternalIP"
                     },
                     {
@@ -2227,7 +2227,7 @@
                     "projectcalico.org/IPv4VXLANTunnelAddr": "192.0.2.72",
                     "rke2.io/hostname": "gpu-pve4",
                     "rke2.io/internal-ip": "192.0.2.71",
-                    "rke2.io/node-args": "[\"agent\",\"--node-ip\",\"192.0.2.71\",\"--node-label\",\"cattle.io/os=linux\",\"--node-label\",\"rke.cattle.io/machine=30f590b6-b1ec-40be-b880-7e37fcc92c00\",\"--node-name\",\"gpu-pve4\",\"--private-registry\",\"/etc/rancher/rke2/registries.yaml\",\"--protect-kernel-defaults\",\"false\",\"--server\",\"https://192.0.2.19:9345\",\"--token\",\"********\"]",
+                    "rke2.io/node-args": "[\"agent\",\"--node-ip\",\"192.0.2.71\",\"--node-label\",\"cattle.io/os=linux\",\"--node-label\",\"rke.cattle.io/machine=30f590b6-b1ec-40be-b880-7e37fcc92c00\",\"--node-name\",\"gpu-pve4\",\"--private-registry\",\"/etc/rancher/rke2/registries.yaml\",\"--protect-kernel-defaults\",\"false\",\"--server\",\"https://192.0.2.18:9345\",\"--token\",\"********\"]",
                     "rke2.io/node-config-hash": "ZNZLSVWIBUNMSW5BSKUVOKNJ6QAD2DFKR4WAKBL64NYYNSAXRZGA====",
                     "rke2.io/node-env": "{}",
                     "volumes.kubernetes.io/controller-managed-attach-detach": "true"

@@ -3,12 +3,12 @@
   "probedAt": "2026-12-13T19:11:34+00:00",
   "source": "inventory",
   "totals": {
-    "machines": 31,
-    "gpus": 24,
-    "vramGB": 445,
-    "cpuThreads": 936,
-    "ramGB": 3888,
-    "hidden": 34,
+    "machines": 30,
+    "gpus": 23,
+    "vramGB": 413,
+    "cpuThreads": 904,
+    "ramGB": 3760,
+    "hidden": 35,
     "edgeDevices": 0
   },
   "gpuModels": [
@@ -20,7 +20,7 @@
     },
     {
       "model": "RTX 5090",
-      "count": 5,
+      "count": 4,
       "vramGB": 32,
       "class": "consumer"
     },
@@ -94,7 +94,7 @@
   "machines": [
     {
       "id": "inv-01",
-      "ip": "192.0.2.26",
+      "ip": "192.0.2.25",
       "label": "inv-01",
       "owner": "",
       "type": "Tower PC",
@@ -127,7 +127,7 @@
     },
     {
       "id": "inv-02",
-      "ip": "192.0.2.27",
+      "ip": "192.0.2.26",
       "label": "inv-02",
       "owner": "",
       "type": "Tower PC",
@@ -158,7 +158,7 @@
     },
     {
       "id": "inv-03",
-      "ip": "192.0.2.28",
+      "ip": "192.0.2.27",
       "label": "inv-03",
       "owner": "",
       "type": "Tower PC",
@@ -191,7 +191,7 @@
     },
     {
       "id": "inv-04",
-      "ip": "192.0.2.25",
+      "ip": "192.0.2.24",
       "label": "inv-04",
       "owner": "",
       "type": "Rack 1U",
@@ -226,7 +226,7 @@
     },
     {
       "id": "inv-05",
-      "ip": "192.0.2.29",
+      "ip": "192.0.2.28",
       "label": "inv-05",
       "owner": "",
       "type": "Tower PC",
@@ -257,7 +257,7 @@
     },
     {
       "id": "inv-06",
-      "ip": "192.0.2.30",
+      "ip": "192.0.2.29",
       "label": "inv-06",
       "owner": "",
       "type": "Tower PC",
@@ -290,7 +290,7 @@
     },
     {
       "id": "inv-07",
-      "ip": "192.0.2.31",
+      "ip": "192.0.2.30",
       "label": "inv-07",
       "owner": "",
       "type": "Tower PC",
@@ -322,7 +322,7 @@
     },
     {
       "id": "inv-08",
-      "ip": "192.0.2.32",
+      "ip": "192.0.2.31",
       "label": "inv-08",
       "owner": "",
       "type": "Tower PC",
@@ -387,7 +387,7 @@
     },
     {
       "id": "inv-10",
-      "ip": "192.0.2.3",
+      "ip": "192.0.2.32",
       "label": "inv-10",
       "owner": "",
       "type": "Tower PC",
@@ -415,9 +415,9 @@
         9100,
         9835
       ],
-      "include": true,
-      "excludeReason": null,
-      "countsForCapacity": true,
+      "include": false,
+      "excludeReason": "relocated",
+      "countsForCapacity": false,
       "edge": false
     },
     {
@@ -454,7 +454,7 @@
     },
     {
       "id": "inv-12",
-      "ip": "192.0.2.4",
+      "ip": "192.0.2.3",
       "label": "inv-12",
       "owner": "",
       "type": "Tower PC",
@@ -487,7 +487,7 @@
     },
     {
       "id": "inv-13",
-      "ip": "192.0.2.5",
+      "ip": "192.0.2.4",
       "label": "inv-13",
       "owner": "",
       "type": "Tower PC",
@@ -863,7 +863,7 @@
     },
     {
       "id": "inv-27",
-      "ip": "192.0.2.7",
+      "ip": "192.0.2.6",
       "label": "inv-27",
       "owner": "",
       "type": "Notebook",
@@ -1229,7 +1229,7 @@
     },
     {
       "id": "inv-40",
-      "ip": "192.0.2.8",
+      "ip": "192.0.2.7",
       "label": "inv-40",
       "owner": "",
       "type": "Server",
@@ -1255,7 +1255,7 @@
     },
     {
       "id": "inv-41",
-      "ip": "192.0.2.9",
+      "ip": "192.0.2.8",
       "label": "inv-41",
       "owner": "",
       "type": "Server",
@@ -1288,7 +1288,7 @@
     },
     {
       "id": "inv-42",
-      "ip": "192.0.2.10",
+      "ip": "192.0.2.9",
       "label": "inv-42",
       "owner": "",
       "type": "Server",
@@ -1321,7 +1321,7 @@
     },
     {
       "id": "inv-43",
-      "ip": "192.0.2.12",
+      "ip": "192.0.2.11",
       "label": "inv-43",
       "owner": "",
       "type": "Server",
@@ -1354,7 +1354,7 @@
     },
     {
       "id": "inv-44",
-      "ip": "192.0.2.13",
+      "ip": "192.0.2.12",
       "label": "inv-44",
       "owner": "",
       "type": "Server",
@@ -1380,7 +1380,7 @@
     },
     {
       "id": "inv-45",
-      "ip": "192.0.2.14",
+      "ip": "192.0.2.13",
       "label": "inv-45",
       "owner": "",
       "type": "Server",
@@ -1406,7 +1406,7 @@
     },
     {
       "id": "inv-46",
-      "ip": "192.0.2.15",
+      "ip": "192.0.2.14",
       "label": "inv-46",
       "owner": "",
       "type": "Server",
@@ -1487,7 +1487,7 @@
     },
     {
       "id": "inv-49",
-      "ip": "192.0.2.16",
+      "ip": "192.0.2.15",
       "label": "inv-49",
       "owner": "",
       "type": "VM",
@@ -1514,7 +1514,7 @@
     },
     {
       "id": "inv-50",
-      "ip": "192.0.2.17",
+      "ip": "192.0.2.16",
       "label": "inv-50",
       "owner": "",
       "type": "VM",
@@ -1541,7 +1541,7 @@
     },
     {
       "id": "inv-51",
-      "ip": "192.0.2.18",
+      "ip": "192.0.2.17",
       "label": "inv-51",
       "owner": "",
       "type": "VM",
@@ -1568,7 +1568,7 @@
     },
     {
       "id": "inv-52",
-      "ip": "192.0.2.19",
+      "ip": "192.0.2.18",
       "label": "inv-52",
       "owner": "",
       "type": "VM",
@@ -1603,7 +1603,7 @@
     },
     {
       "id": "inv-53",
-      "ip": "192.0.2.20",
+      "ip": "192.0.2.19",
       "label": "inv-53",
       "owner": "",
       "type": "VM",
@@ -1638,7 +1638,7 @@
     },
     {
       "id": "inv-54",
-      "ip": "192.0.2.21",
+      "ip": "192.0.2.20",
       "label": "inv-54",
       "owner": "",
       "type": "VM",
@@ -1673,7 +1673,7 @@
     },
     {
       "id": "inv-55",
-      "ip": "192.0.2.22",
+      "ip": "192.0.2.21",
       "label": "inv-55",
       "owner": "",
       "type": "Server",
@@ -1706,7 +1706,7 @@
     },
     {
       "id": "inv-56",
-      "ip": "192.0.2.23",
+      "ip": "192.0.2.22",
       "label": "inv-56",
       "owner": "",
       "type": "VM",
@@ -2163,7 +2163,7 @@
     },
     {
       "id": "inv-58",
-      "ip": "192.0.2.24",
+      "ip": "192.0.2.23",
       "label": "inv-58",
       "owner": "",
       "type": "Tower PC",

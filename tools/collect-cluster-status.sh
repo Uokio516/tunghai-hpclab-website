@@ -21,9 +21,9 @@ SSH="ssh -i $KEY -o BatchMode=yes -o StrictHostKeyChecking=no -o ConnectTimeout=
 OUT="${OUT:-/tmp/cluster-status.json}"
 
 # gpu-cluster 的任一 control-plane
-GPUC=192.0.2.21
+GPUC=192.0.2.20
 # site-cluster（網站所在）
-PKC=192.0.2.16
+PKC=192.0.2.15
 
 echo "== 收集 gpu-cluster ==" >&2
 GPU_JSON=$($SSH -n ubuntu@$GPUC '
@@ -34,7 +34,7 @@ GPU_JSON=$($SSH -n ubuntu@$GPUC '
 echo "== 收集 Proxmox 實體節點 ==" >&2
 PVE_JSON="["
 first=1
-for ip in 192.0.2.8 192.0.2.9 192.0.2.10 192.0.2.12 192.0.2.13 192.0.2.14 192.0.2.15; do
+for ip in 192.0.2.7 192.0.2.8 192.0.2.9 192.0.2.11 192.0.2.12 192.0.2.13 192.0.2.14; do
   d=$($SSH -n root@$ip '
     printf "{\"name\":\"%s\",\"threads\":%s,\"ramGB\":%s,\"gpu\":\"%s\",\"uptime\":\"%s\"}" \
       "$(hostname)" "$(nproc)" "$(free -g | awk "/Mem:/{print \$2}")" \
@@ -53,7 +53,7 @@ echo "== 收集 CubeCOS 三節點 ==" >&2
 CC_JSON="[]"
 
 echo "== 收集 A100 ==" >&2
-A100_JSON=$(ssh -p 42227 -i "$KEY" -o BatchMode=yes -o StrictHostKeyChecking=no -n root@192.0.2.25 '
+A100_JSON=$(ssh -p 42227 -i "$KEY" -o BatchMode=yes -o StrictHostKeyChecking=no -n root@192.0.2.24 '
   printf "{\"host\":\"%s\",\"threads\":%s,\"ramGB\":%s,\"gpu\":\"A100 PCIe 40GB\",\"driverBinding\":\"%s\",\"inCluster\":false}" \
     "$(hostname)" "$(nproc)" "$(free -g | awk "/Mem:/{print \$2}")" \
     "$(lspci -nnks 21:00.0 2>/dev/null | grep -i "Kernel driver" | cut -d: -f2 | tr -d " ")"
@@ -128,7 +128,7 @@ for k,v in s.items(): print('  %-22s %s' % (k,v))
 if [ "${1:-}" = "--apply" ]; then
   echo >&2
   echo "== 寫入兩個節點的 hostPath ==" >&2
-  for ip in 192.0.2.16 192.0.2.17 192.0.2.18; do
+  for ip in 192.0.2.15 192.0.2.16 192.0.2.17; do
     scp -i "$KEY" -o StrictHostKeyChecking=no -q "$OUT" ubuntu@$ip:/tmp/cs.json 2>/dev/null && \
     $SSH -n ubuntu@$ip 'sudo -n mkdir -p /var/lib/hpc-lab-data && sudo -n cp /tmp/cs.json /var/lib/hpc-lab-data/cluster-status.json && rm -f /tmp/cs.json && echo "  '$ip' 已寫入"' 2>/dev/null
   done

@@ -85,7 +85,7 @@ def norm_ip(raw):
     m = re.fullmatch(r"(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})", s)
     if not m: return None
     # 198.51.100.250 in the sheet is a typo for the ST312 192.0.2.54/24 subnet
-    if s == "198.51.100.250": return "192.0.2.6"
+    if s == "198.51.100.250": return "192.0.2.5"
     return s
 
 # Hand corrections for rows the spreadsheet leaves blank or records loosely.
@@ -99,7 +99,7 @@ OVERRIDES = {
     # Readdressed to gpu-3060 below, but that node is a Ryzen 7950X (read from /proc/cpuinfo
     # 2026-10-29), not the i9-14900K this row lists. Kept on this row so inventory IDs stay stable.
     "192.0.2.55": {"label": "gpu-3060", "cpu": "AMD 7950X", "cpuThreads": 32, "ramGB": 128, "os": "Ubuntu 24.04"},
-    "192.0.2.25": {"os": "Ubuntu 24.04"},   # A100 reinstalled 2026-10-28
+    "192.0.2.24": {"os": "Ubuntu 24.04"},   # A100 reinstalled 2026-10-28
     # The sheet lists the gpu-cluster node by owner only; keep the node name.
     "192.0.2.50": {"label": "gpu-5090", "type": "Server", "cpu": "Ultra 7 265K", "os": "Ubuntu 24.04"},
 }
@@ -108,13 +108,13 @@ VIRTUAL_TYPES = {"VM", "Virtual"}
 # A machine that was re-cabled onto the cluster network answers on a new address;
 # the spreadsheet still lists the old one. Keyed old -> new.
 READDRESSED = {
-    "192.0.2.55": "192.0.2.24",   # member i9-14900K / RTX 3060 -> gpu-cluster node gpu-3060
+    "192.0.2.55": "192.0.2.23",   # member i9-14900K / RTX 3060 -> gpu-cluster node gpu-3060
 }
 
 # Nodes that exist in the cluster but are not in the spreadsheet. gpu-5090 has its own
 # row since the 2026-12 sheet; gpu-3060 lost the row it used to be readdressed from.
 EXTRAS = [
-    {"ip": "192.0.2.24", "label": "gpu-3060", "owner": "member", "type": "Tower PC",
+    {"ip": "192.0.2.23", "label": "gpu-3060", "owner": "member", "type": "Tower PC",
      "location": "ST430", "section": "ST430", "cpu": "AMD 7950X", "cpuThreads": 32, "ramGB": 128,
      "os": "Ubuntu 24.04", "asset": "", "row": None, "powerW": None,
      "gpus": [{"model": "RTX 3060", "vramGB": 12, "class": "consumer", "passthrough": False}]},
