@@ -66,13 +66,28 @@ function publicGpuName(model: string): string {
     .trim() || "GPU";
 }
 
+// Hands out "5080-1", "5080-2", ... per model and never gives one name twice.
+// reserve() holds a number for a hidden machine; claim() lets a host take a name
+// that is free or reserved, so a reinstalled machine can keep its old number.
 function publicNamer() {
   const counts = new Map<string, number>();
-  return (prefix: string) => {
-    const n = (counts.get(prefix) ?? 0) + 1;
+  const taken = new Set<string>();
+  const reserved = new Set<string>();
+  const key = (name: string) => name.toLowerCase();
+  const next = (prefix: string) => {
+    let n = counts.get(prefix) ?? 0, name: string;
+    do name = `${prefix}-${++n}`; while (taken.has(key(name)));
     counts.set(prefix, n);
-    return `${prefix}-${n}`;
+    taken.add(key(name));
+    return name;
   };
+  const reserve = (name: string) => { reserved.add(key(name)); };
+  const claim = (name: string) => {
+    if (taken.has(key(name)) && !reserved.delete(key(name))) return false;
+    taken.add(key(name));
+    return true;
+  };
+  return { next, reserve, claim };
 }
 
 // The cluster snapshot is hand-written with real node and VM names. Generic
@@ -514,20 +529,25 @@ async function startServer() {
     return null;
   };
   // Inventory order fixes the public numbering, so names survive restarts and probes.
-  // A machine hidden while it is being moved ("moving") keeps its number reserved,
-  // so hiding it does not renumber the machines after it.
+  // A machine hidden while it is being moved ("moving") or after it was reinstalled
+  // with the agent ("replaced") keeps its number reserved, so hiding it does not
+  // renumber the machines after it, and the agent host can take the number back.
+  const keepsNumber = (m: InventoryMachine) => m.excludeReason === "moving" || m.excludeReason === "replaced";
   const inventoryNames = (inv: Inventory | null) => {
-    const next = publicNamer();
+    const namer = publicNamer();
+    const next = namer.next;
     const names = new Map<string, string>();
-    [...(inv ? inv.machines.filter((m) => m.include || m.excludeReason === "moving") : [])]
+    [...(inv ? inv.machines.filter((m) => m.include || keepsNumber(m)) : [])]
       .sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }))
       .forEach(m => {
         // Visitors see no platform: guests are VM-n, hypervisor and backup hosts
         // Server-n; other machines keep their GPU-model number.
         const gpu = m.gpus.find(g => g.class !== "display-only");
-        names.set(m.id, m.virtual ? next("VM") : platformOf(m) || !gpu ? next("Server") : next(publicGpuName(gpu.model)));
+        const name = m.virtual ? next("VM") : platformOf(m) || !gpu ? next("Server") : next(publicGpuName(gpu.model));
+        names.set(m.id, name);
+        if (!m.include) namer.reserve(name);
       });
-    return { names, next };
+    return { names, next, namer };
   };
   // Visitors get a number and a place only; hardware details that could tell
   // machines apart (CPU, memory size, OS, form factor) stay with the admin view.
@@ -808,9 +828,12 @@ async function startServer() {
       // Drop scrape targets that have been relocated: Prometheus still lists them but
       // nothing answers, so they would render as permanently dead cards. A target that
       // is merely between scrapes (reachable, or unknown to the inventory) is kept.
+      // A machine the inventory hides (moved, or reinstalled with the agent) is dropped
+      // too, so it cannot show next to the agent host that took over its number.
       const relocated = (m: any) => {
-        if (m.gpus.length > 0) return false;
         const known = invByIp.get(m.ip);
+        if (known && !known.include) return true;
+        if (m.gpus.length > 0) return false;
         return known ? !known.reachable : !m.online;
       };
       const dropped = Object.values(machines).filter(relocated).length;
@@ -839,7 +862,7 @@ async function startServer() {
         0
       );
       // Public-safe view: DO NOT expose machine IPs / instances / owners to the browser.
-      const { names: publicNames, next: nextPublicName } = inventoryNames(inv);
+      const { names: publicNames, next: nextPublicName, namer: agentNamer } = inventoryNames(inv);
       const admin = isAdmin(req);
       const publicList = list.map((m: any, i: number) => ({
         id: invByIp.get(m.ip)?.id ?? `gpu-${i + 1}`,
@@ -895,7 +918,7 @@ async function startServer() {
         .sort((a, b) => (b.vramGB ?? 0) - (a.vramGB ?? 0) || a.model.localeCompare(b.model));
       // Self-registered hosts are not in the device list: they add their own
       // cards to the totals and appear among the live machines.
-      const agentHosts = registry.publicHosts(admin, nextPublicName, publicGpuName);
+      const agentHosts = registry.publicHosts(admin, agentNamer, publicGpuName);
       const agentGpus = agentHosts.flatMap(h => h.gpus);
       for (const g of agentGpus) {
         const name = canonicalGpu(g.model);

@@ -3,12 +3,12 @@
   "probedAt": "2026-12-13T19:11:34+00:00",
   "source": "inventory",
   "totals": {
-    "machines": 30,
-    "gpus": 23,
-    "vramGB": 413,
-    "cpuThreads": 904,
-    "ramGB": 3760,
-    "hidden": 35,
+    "machines": 29,
+    "gpus": 22,
+    "vramGB": 397,
+    "cpuThreads": 880,
+    "ramGB": 3568,
+    "hidden": 36,
     "edgeDevices": 0
   },
   "gpuModels": [
@@ -56,7 +56,7 @@
     },
     {
       "model": "RTX 5080",
-      "count": 2,
+      "count": 1,
       "vramGB": 16,
       "class": "consumer"
     },
@@ -151,9 +151,9 @@
       "ports": [
         30678
       ],
-      "include": true,
-      "excludeReason": null,
-      "countsForCapacity": true,
+      "include": false,
+      "excludeReason": "replaced",
+      "countsForCapacity": false,
       "edge": false
     },
     {

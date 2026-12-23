@@ -67,7 +67,7 @@ function NodeManager({ mode }: { mode: Mode }) {
   const [me, setMe] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [dialog, setDialog] = useState<Dialog | null>(null);
-  const [form, setForm] = useState({ label: "", days: "7", never: false, uses: "5", auto: false, name: "", place: "", keyName: "" });
+  const [form, setForm] = useState({ label: "", days: "7", never: false, uses: "5", anyUses: false, auto: false, name: "", place: "", keyName: "" });
   const authed = Object.keys(headers).length > 0;
   const date = (v: string | null) => v ? new Date(v).toLocaleString(language === "en" ? "en-US" : "zh-TW", { timeZone: "Asia/Taipei", hour12: false, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—";
   const unlimited = (v: string | null) => !!v && v.startsWith("9999");
@@ -146,7 +146,7 @@ function NodeManager({ mode }: { mode: Mode }) {
   const installLine = (code: string) => `curl -fsSL ${location.origin}/agent/install.sh | sudo sh -s -- --code ${code} --name "主機名稱" --place "位置"`;
   const windowsLine = (code: string) => `[Net.ServicePointManager]::SecurityProtocol='Tls12'; & ([scriptblock]::Create((irm ${location.origin}/agent/install.ps1))) -Code ${code} -Name "主機名稱" -Place "位置"`;
   const pending = (nodes ?? []).filter(n => n.status === "pending");
-  const openCode = () => { setForm(f => ({ ...f, label: "", days: "7", never: false, uses: "5", auto: false })); setDialog({ kind: "code" }); };
+  const openCode = () => { setForm(f => ({ ...f, label: "", days: "7", never: false, uses: "5", anyUses: false, auto: false })); setDialog({ kind: "code" }); };
   const confirm = (title: string, body: string, action: string, run: () => Promise<unknown>) => setDialog({ kind: "confirm", title, body, action, run });
 
   return <main className="nodes-ui">
@@ -211,7 +211,7 @@ function NodeManager({ mode }: { mode: Mode }) {
           <tbody>{codes.map(c => <tr key={c.id} className={c.active ? "" : "dim"}>
             <td><span className="nu-name"><span className={`nu-dot ${c.active ? "good" : "bad"}`} aria-hidden="true" /><span>{c.label}{admin && c.owner && <span className="nu-sub">{c.owner}</span>}</span></span></td>
             <td className={`num ${c.active ? "" : "nu-expired"}`} data-label={t("到期日", "Expires")}>{day(c.expiresAt)}</td>
-            <td className="num" data-label={t("剩餘台數", "Uses left")}>{c.usesLeft}</td>
+            <td className="num" data-label={t("剩餘台數", "Uses left")}>{c.usesLeft < 0 ? t("不限", "No limit") : c.usesLeft}</td>
             {admin && <td data-label={t("核准", "Approval")}>{c.autoApprove ? t("自動公開", "Automatic") : t("需核准", "Manual")}</td>}
             <td className="num" data-label={t("建立時間", "Created")}>{date(c.createdAt)}</td>
             <td><div className="nu-ops">{c.active && <button type="button" className="nu-icon danger" title={t("停用", "Disable")} aria-label={t("停用", "Disable")}
@@ -243,15 +243,16 @@ function NodeManager({ mode }: { mode: Mode }) {
         <label className="nu-field">{t("用途（自己看得懂就好）", "Label")}<input type="text" value={form.label} maxLength={60} placeholder={t("例如 教安組", "e.g. office")} onChange={e => setForm({ ...form, label: e.target.value })} /></label>
         <div className="nu-row">
           <label className="nu-field">{t("有效天數（1–30）", "Valid days (1–30)")}<input type="number" min={1} max={30} value={form.never ? "" : form.days} placeholder={form.never ? t("不限", "Never") : ""} disabled={form.never} onChange={e => setForm({ ...form, days: e.target.value })} /></label>
-          <label className="nu-field">{t("可以裝幾台", "Number of hosts")}<input type="number" min={1} max={admin ? 50 : 20} value={form.uses} onChange={e => setForm({ ...form, uses: e.target.value })} /></label>
+          <label className="nu-field">{t("可以裝幾台", "Number of hosts")}<input type="number" min={1} max={admin ? 50 : 20} value={form.anyUses ? "" : form.uses} placeholder={form.anyUses ? t("不限", "No limit") : ""} disabled={form.anyUses} onChange={e => setForm({ ...form, uses: e.target.value })} /></label>
         </div>
         <label className="nu-check"><input type="checkbox" checked={form.never} onChange={e => setForm({ ...form, never: e.target.checked })} />{t("不限天數（不會過期，裝滿台數或手動停用才失效）", "Never expires (ends when used up or disabled)")}</label>
+        <label className="nu-check"><input type="checkbox" checked={form.anyUses} onChange={e => setForm({ ...form, anyUses: e.target.checked })} />{t("不限台數（同一組碼可以一直裝，適合放進安裝腳本；不用時記得停用）", "No host limit (one code for any number of installs, e.g. in a setup script; disable it when done)")}</label>
         {admin && <label className="nu-check"><input type="checkbox" checked={form.auto} onChange={e => setForm({ ...form, auto: e.target.checked })} />{t("裝好就直接公開（不勾則要你核准）", "Publish automatically (otherwise needs approval)")}</label>}
       </div>
       <div className="nu-dialog-foot">
         <button type="button" className="nu-btn" onClick={close}>{t("取消", "Cancel")}</button>
         <button type="button" className="nu-btn pri" onClick={async () => {
-          const r = await call("POST", `${base}/agent-codes`, { label: form.label, days: form.never ? 0 : Number(form.days), uses: Number(form.uses), autoApprove: form.auto });
+          const r = await call("POST", `${base}/agent-codes`, { label: form.label, days: form.never ? 0 : Number(form.days), uses: form.anyUses ? 0 : Number(form.uses), autoApprove: form.auto });
           if (r) setDialog({ kind: "code-made", ...r }); else close();
         }}>{t("產生", "Create")}</button>
       </div>
@@ -265,7 +266,7 @@ function NodeManager({ mode }: { mode: Mode }) {
       <p className="nu-os">Windows <span>{t("在「以系統管理員身分執行」的 PowerShell 貼上", "paste into PowerShell opened with Run as administrator")}</span></p>
       <CopyBox text={windowsLine(dialog.code)} />
       <p className="nu-note">{t("依主機的系統選一行，把「主機名稱」換成你認得的名字（只有管理頁看得到），「位置」換成公開顯示的地點。同一個註冊碼兩種系統都能用。", "Pick the line for the host's OS. Replace the name (seen only here) and location (shown publicly). The same code works for both.")}<br />
-        {t("到期", "Expires")} {unlimited(dialog.expiresAt) ? t("不限", "Never") : date(dialog.expiresAt)} · {t("可裝", "Hosts")} {dialog.usesLeft} · {dialog.autoApprove ? t("裝好就公開", "Public once installed") : t("需要核准", "Needs approval")}</p>
+        {t("到期", "Expires")} {unlimited(dialog.expiresAt) ? t("不限", "Never") : date(dialog.expiresAt)} · {t("可裝", "Hosts")} {dialog.usesLeft < 0 ? t("不限", "No limit") : dialog.usesLeft} · {dialog.autoApprove ? t("裝好就公開", "Public once installed") : t("需要核准", "Needs approval")}</p>
       <div className="nu-dialog-foot">
         <Link className="nu-btn" to="/nodes/guide" onClick={close}><BookOpen size={16} />{t("看安裝步驟", "Installation steps")}</Link>
         <button type="button" className="nu-btn pri" onClick={close}>{t("我已複製", "Done")}</button>

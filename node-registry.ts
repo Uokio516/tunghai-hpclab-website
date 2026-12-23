@@ -57,6 +57,7 @@ const nominalGB = (bytes: number | null | undefined) => {
 };
 const unifiedGB = (n: { ram_bytes?: number | null }) => nominalGB(n.ram_bytes);
 export const NEVER_EXPIRES = "9999-12-31T23:59:59.000Z";
+export const UNLIMITED_USES = -1;
 const int = (v: unknown, max: number): number | null => { const n = num(v, max); return n == null ? null : Math.round(n); };
 export function cleanText(v: unknown, max: number): string | null {
   if (typeof v !== "string") return null;
@@ -157,15 +158,18 @@ export class NodeRegistry {
     return true;
   }
 
-  // days = 0 (or "never") makes a code that never expires; it still runs out of uses.
+  // days = 0 (or "never") makes a code that never expires; uses = 0 (or "unlimited")
+  // makes one that never runs out, stored as uses_left = -1. Such a code ends only
+  // when someone disables it.
   // Codes from a contributor always auto-approve: their hosts go public as soon
   // as they report. Admin codes auto-approve only when asked.
   async createCode(label: unknown, days: unknown, uses: unknown, owner: { contributorId?: number; autoApprove?: boolean } = {}) {
     const name = cleanText(label, 60) ?? "enrolment";
     const never = days === 0 || days === "0" || days === "never";
-    const d = int(days, 30) || 7, u = int(uses, owner.contributorId ? 20 : 50) || 5;
+    const unlimited = uses === 0 || uses === "0" || uses === "unlimited";
+    const d = int(days, 30) || 7, u = unlimited ? UNLIMITED_USES : int(uses, owner.contributorId ? 20 : 50) || 5;
     if (owner.contributorId != null) {
-      const active = await this.db.get<{ n: number }>("SELECT COUNT(*) AS n FROM agent_enrol_codes WHERE contributor_id=? AND revoked=0 AND uses_left>0 AND expires_at>?",
+      const active = await this.db.get<{ n: number }>("SELECT COUNT(*) AS n FROM agent_enrol_codes WHERE contributor_id=? AND revoked=0 AND uses_left<>0 AND expires_at>?",
         [owner.contributorId, new Date(this.now()).toISOString()]);
       if ((active?.n ?? 0) >= 10) return null;
     }
@@ -186,7 +190,7 @@ export class NodeRegistry {
       : await this.db.all("SELECT c.*, NULL AS owner FROM agent_enrol_codes c WHERE c.contributor_id=? ORDER BY c.id DESC LIMIT 50", [contributorId]);
     return rows.map((c: any) => ({ id: c.id, label: c.label, createdAt: c.created_at, expiresAt: c.expires_at, usesLeft: c.uses_left,
       autoApprove: !!c.auto_approve, owner: c.owner ?? null,
-      active: !c.revoked && c.uses_left > 0 && Date.parse(c.expires_at) > this.now() }));
+      active: !c.revoked && c.uses_left !== 0 && Date.parse(c.expires_at) > this.now() }));
   }
 
   async revokeCode(id: number, contributorId?: number) {
@@ -238,7 +242,7 @@ export class NodeRegistry {
     const nowIso = new Date(this.now()).toISOString();
     // One statement decides and spends the code, so two installs cannot share its last use.
     const spent = await this.db.run(
-      "UPDATE agent_enrol_codes SET uses_left = uses_left - 1 WHERE code_hash=? AND revoked=0 AND uses_left > 0 AND expires_at > ?",
+      "UPDATE agent_enrol_codes SET uses_left = CASE WHEN uses_left > 0 THEN uses_left - 1 ELSE uses_left END WHERE code_hash=? AND revoked=0 AND uses_left <> 0 AND expires_at > ?",
       [codeHash, nowIso]);
     if (!spent.changes) return null;
     const code = await this.db.get<{ id: number; contributor_id: number | null; auto_approve: number }>(
@@ -246,7 +250,7 @@ export class NodeRegistry {
     if (code?.contributor_id != null) {
       const owner = await this.db.get("SELECT id FROM agent_contributors WHERE id=? AND revoked=0", [code.contributor_id]);
       const count = [...this.nodes.values()].filter(n => n.contributor_id === code.contributor_id && n.status !== "revoked").length;
-      if (!owner || count >= 30) return null;
+      if (!owner || count >= 100) return null;
     }
     const status: NodeStatus = code?.auto_approve ? "approved" : "pending";
     const id = `node-${randomBytes(4).toString("hex")}`;
@@ -360,14 +364,25 @@ export class NodeRegistry {
   // ---- public view -----------------------------------------------------------
   // Same shape as the live machines in /api/gpus. Visitors get a model-based
   // number from the caller's namer and the admin-set place; never the host name.
-  publicHosts(admin: boolean, nextName: (prefix: string) => string, modelName: (model: string) => string) {
-    return [...this.nodes.values()]
+  // A host named in the public form ("5080-1": its GPU model and a number) keeps
+  // that name when it is free, or reserved by a machine it replaces. Any other name
+  // could be a person's, so those hosts get the next free number instead.
+  publicHosts(admin: boolean, names: { next: (prefix: string) => string; claim: (name: string) => boolean }, modelName: (model: string) => string) {
+    const hosts = [...this.nodes.values()]
       .filter(n => n.status === "approved")
-      .sort((a, b) => (a.approved_at ?? "").localeCompare(b.approved_at ?? "") || a.id.localeCompare(b.id))
-      .map(n => {
-        const v = this.view(n, admin);
-        return { ...v, label: admin ? n.name : nextName(n.spec[0] ? modelName(n.spec[0].model) : "Server") };
-      });
+      .sort((a, b) => (a.approved_at ?? "").localeCompare(b.approved_at ?? "") || a.id.localeCompare(b.id));
+    const prefixOf = (n: Node) => n.spec[0] ? modelName(n.spec[0].model) : "Server";
+    const claimed = new Map<string, string>();
+    for (const n of hosts) {
+      const p = prefixOf(n), name = n.name.trim(), num = name.slice(p.length + 1);
+      if (name.slice(0, p.length + 1).toLowerCase() !== `${p}-`.toLowerCase() || !/^\d{1,3}$/.test(num) || Number(num) < 1) continue;
+      const wanted = `${p}-${Number(num)}`;
+      if (names.claim(wanted)) claimed.set(n.id, wanted);
+    }
+    return hosts.map(n => {
+      const v = this.view(n, admin);
+      return { ...v, label: admin ? n.name : claimed.get(n.id) ?? names.next(prefixOf(n)) };
+    });
   }
 
   /** Hardware per approved host for the whole-lab totals (never sent to visitors as is). */
