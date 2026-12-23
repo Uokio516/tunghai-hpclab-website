@@ -514,10 +514,12 @@ async function startServer() {
     return null;
   };
   // Inventory order fixes the public numbering, so names survive restarts and probes.
+  // A machine hidden while it is being moved ("moving") keeps its number reserved,
+  // so hiding it does not renumber the machines after it.
   const inventoryNames = (inv: Inventory | null) => {
     const next = publicNamer();
     const names = new Map<string, string>();
-    [...(inv ? shownInventory(inv) : [])]
+    [...(inv ? inv.machines.filter((m) => m.include || m.excludeReason === "moving") : [])]
       .sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }))
       .forEach(m => {
         // Visitors see no platform: guests are VM-n, hypervisor and backup hosts
