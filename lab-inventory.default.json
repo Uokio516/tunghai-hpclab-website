@@ -3,12 +3,12 @@
   "probedAt": "2026-12-13T19:11:34+00:00",
   "source": "inventory",
   "totals": {
-    "machines": 29,
-    "gpus": 22,
-    "vramGB": 397,
-    "cpuThreads": 880,
-    "ramGB": 3568,
-    "hidden": 36,
+    "machines": 28,
+    "gpus": 21,
+    "vramGB": 385,
+    "cpuThreads": 848,
+    "ramGB": 3504,
+    "hidden": 37,
     "edgeDevices": 0
   },
   "gpuModels": [
@@ -62,7 +62,7 @@
     },
     {
       "model": "RTX 3060",
-      "count": 4,
+      "count": 3,
       "vramGB": 12,
       "class": "consumer"
     },
@@ -1756,9 +1756,9 @@
       "ports": [
         30678
       ],
-      "include": true,
-      "excludeReason": null,
-      "countsForCapacity": true,
+      "include": false,
+      "excludeReason": "replaced",
+      "countsForCapacity": false,
       "edge": false
     },
     {
