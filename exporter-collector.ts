@@ -116,7 +116,7 @@ export class ExporterCollector {
   private counters = new Map<ExporterTarget, Map<string, number>>();
   private refreshing = false;
   private timer: ReturnType<typeof setInterval> | null = null;
-  constructor(private targets: ExporterTarget[], private fetcher: typeof fetch = fetch, private concurrency = 6) {}
+  constructor(private targets: ExporterTarget[], private fetcher: typeof fetch = fetch, private concurrency = 6, private timeoutMs = 4000) {}
   get configured() { return this.targets.length > 0; }
   start() {
     if (!this.configured || this.timer) return;
@@ -148,16 +148,31 @@ export class ExporterCollector {
     const previous = this.states.get(target);
     const checkedAt = new Date().toISOString();
     try {
-      const response = await this.fetcher(target.url, { signal: AbortSignal.timeout(4000), redirect: "error", cache: "no-store" });
-      if (!response.ok) throw new Error("Exporter unavailable");
-      if (Number(response.headers.get("content-length") ?? 0) > 4 * 1024 ** 2) throw new Error("Exporter response too large");
-      const body = await response.text();
+      const body = await this.download(target.url);
       if (body.length > 4 * 1024 ** 2) throw new Error("Exporter response too large");
       this.consume(target, body, checkedAt);
     } catch {
       this.states.set(target, { target, checkedAt, lastSeen: previous?.lastSeen ?? null, reachable: false, healthy: false,
         node: previous?.node ?? null, gpus: previous?.gpus ?? [], sharedMemory: previous?.sharedMemory ?? null });
     }
+  }
+  // One request that never settles would leave refresh() waiting for ever, and with it every
+  // machine on this replica (2026-12-28). So the deadline does not rely on fetch noticing the
+  // abort: the race ends the wait even when the request itself stays stuck.
+  private async download(url: string): Promise<string> {
+    const controller = new AbortController();
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const deadline = new Promise<never>((_, reject) => {
+      timer = setTimeout(() => { reject(new Error("Exporter timed out")); controller.abort(); }, this.timeoutMs);
+    });
+    const request = (async () => {
+      const response = await this.fetcher(url, { signal: controller.signal, redirect: "error", cache: "no-store" });
+      if (!response.ok) throw new Error("Exporter unavailable");
+      if (Number(response.headers.get("content-length") ?? 0) > 4 * 1024 ** 2) throw new Error("Exporter response too large");
+      return response.text();
+    })();
+    request.catch(() => {}); // it may fail after the deadline has already won
+    try { return await Promise.race([request, deadline]); } finally { clearTimeout(timer); }
   }
   private consume(target: ExporterTarget, body: string, checkedAt: string, now = Date.now()) {
     const previous = this.states.get(target);
