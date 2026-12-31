@@ -56,8 +56,9 @@ import { AmbientAudio } from "./components/AmbientAudio";
 import { LocaleProvider, useLocale } from "./lib/locale";
 import { PointerAtmosphere } from "./components/PointerAtmosphere";
 
-const VIDEO_URL =
-  "https://d8j0ntlcm91z4.cloudfront.net/user_3CbQ7bgJl2DosxuagIbrMDX2u4Q/hf_20260503_204926_23a59427-11bb-4fdd-b5ed-cc8f1b16ea02.mp4";
+// Served from public/video and cached for a month: use a new file name when the video changes.
+const VIDEO_URL = "/video/hero-window-v1.mp4";
+const VIDEO_POSTER = "/video/hero-window-v1.jpg";
 const FADE_MS = 500;
 const FADE_OUT_LEAD = 0.55;
 
@@ -279,7 +280,7 @@ function CinematicBackdrop() {
 
   return (
     <div ref={rootRef} className="cinematic-backdrop absolute inset-0 overflow-hidden">
-      <video ref={videoRef1} src={VIDEO_URL} muted playsInline autoPlay onEnded={handleEnded}
+      <video ref={videoRef1} src={VIDEO_URL} poster={VIDEO_POSTER} muted playsInline autoPlay onEnded={handleEnded}
         className="absolute inset-0 h-full w-full object-cover" style={{ opacity: opacity1 }} />
       <video ref={videoRef2} src={VIDEO_URL} muted playsInline onEnded={handleEnded}
         className="absolute inset-0 h-full w-full object-cover" style={{ opacity: opacity2 }} />
