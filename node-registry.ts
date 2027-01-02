@@ -85,6 +85,20 @@ const specKey = (spec: SpecGpu[]) => spec.map(g => `${g.index}|${g.uuid}|${g.mod
 
 export type Clock = () => number;
 
+// Public cards show one plain place name, whichever source the machine comes from
+// (exporter, device list or self-registration), so a room is never listed twice.
+const PLACES: Record<string, string> = {
+  "LIB Server Room": "圖書館機房", "LIB Corridor": "圖書館機房", "LIS-SR": "圖書館機房", "Office": "辦公室",
+  "ST312": "ST312 研究室", "ST429": "ST429 研究室", "ST430": "ST430 機房",
+};
+export const placeName = (location: string | null | undefined) => {
+  const text = (location ?? "").trim();
+  // Typed by hand on self-registered machines: "st 430" is the same room as "ST430".
+  const room = /^st\s*-?\s*(\d{3})$/i.exec(text);
+  const key = room ? `ST${room[1]}` : text;
+  return PLACES[key] ?? key;
+};
+
 export class NodeRegistry {
   private nodes = new Map<string, Node>();
   private byToken = new Map<string, string>();
@@ -389,7 +403,7 @@ export class NodeRegistry {
   capacity() {
     return [...this.nodes.values()].filter(n => n.status === "approved").map(n => {
       const unified = n.spec.filter(g => isUnified(g)).length ? unifiedGB(n) : 0;
-      return { place: n.place || "", gpus: n.spec.map(g => ({ vramGB: isUnified(g) || !g.memTotal ? null : Math.round(g.memTotal / 1024 ** 3) })),
+      return { place: placeName(n.place), gpus: n.spec.map(g => ({ vramGB: isUnified(g) || !g.memTotal ? null : Math.round(g.memTotal / 1024 ** 3) })),
         cpuThreads: n.cpu_threads ?? null, ramGB: nominalGB(n.ram_bytes), unifiedMemoryGB: unified };
     });
   }
@@ -416,7 +430,7 @@ export class NodeRegistry {
         power: m?.power ?? null, powerLimit: m?.powerLimit ?? null };
     });
     return {
-      id: n.id, place: n.place || "", virtual: false, monitored: true, agent: true,
+      id: n.id, place: placeName(n.place), virtual: false, monitored: true, agent: true,
       gpuSpec: n.spec.map(g => g.model), online, telemetryStatus, telemetryCode: null,
       cpuPercent: online ? l!.cpuPercent : null, systemSampledAt: online ? l!.sampledAt : null,
       ramUsed: online ? l!.ramUsed : null, ramTotal: online ? l!.ramTotal : null,

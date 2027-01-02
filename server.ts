@@ -9,7 +9,7 @@ import net from "net";
 import { timingSafeEqual } from "node:crypto";
 import { freshGpuTelemetry, sanitizeGpuTelemetry, type GpuTelemetry } from "./gpu-telemetry";
 import { ExporterCollector, loadExporterTargets } from "./exporter-collector";
-import { NodeRegistry } from "./node-registry";
+import { NodeRegistry, placeName } from "./node-registry";
 import { ThuGaSource } from "./thu-ga";
 import { createHash } from "node:crypto";
 import publicationDefault from "./src/data/publications.default.json";
@@ -556,13 +556,6 @@ async function startServer() {
     const { cpu, cpuThreads, ramGB, os, type, group, groupName, location, ...rest } = m as any;
     return { ...rest, label: names.get(m.id) ?? m.id, owner: "" } as T;
   };
-  // Public cards show a number and a place only. Device-list location codes become
-  // one plain place name, whichever tier (exporter or inventory) the card comes from.
-  const PLACES: Record<string, string> = {
-    "LIB Server Room": "圖書館機房", "LIB Corridor": "圖書館機房", "LIS-SR": "圖書館機房", "Office": "辦公室",
-    "ST312": "ST312 研究室", "ST429": "ST429 研究室", "ST430": "ST430 機房",
-  };
-  const placeName = (location: string | null | undefined) => (location && PLACES[location]) || location || "";
   // Compute GPUs the hardware has, from the device list. Cards use it for the GPU tag
   // and the performance order even when telemetry is down or the card is passed to a VM.
   const gpuSpecOf = (m: InventoryMachine | undefined) =>
